@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 from ..const import (
     CONF_BIT_RATE,
     CONF_DEVICE_NAME,
+    CONF_FIRMWARE_DIR,
     CONF_MAKE,
     CONF_MODEL,
     CONF_NOISE_PSK,
@@ -21,7 +22,12 @@ from ..const import (
     DEFAULT_BIT_RATE,
 )
 from ..obdb.catalog import VehicleCatalog
-from .delivery import BUNDLE_NAME, async_write_bundle, signed_url
+from .delivery import (
+    BUNDLE_NAME,
+    async_export_bundle,
+    async_write_bundle,
+    signed_url,
+)
 from .generator import FirmwareOptions, generate_yaml, slugify
 
 
@@ -37,6 +43,8 @@ class FirmwareResult:
     bundle_url: str
     command_count: int
     skipped: dict[str, int]
+    export_directory: Path | None = None
+    export_error: str | None = None
 
 
 def _options(
@@ -78,6 +86,12 @@ async def async_generate_firmware(
     slug = slugify(data[CONF_DEVICE_NAME])
     yaml_name = f"{slug}{'-vin-probe' if probe else ''}.yaml"
     directory = await async_write_bundle(hass, slug, {yaml_name: yaml_text})
+    export_directory: Path | None = None
+    export_error: str | None = None
+    if configured := str(options.get(CONF_FIRMWARE_DIR) or "").strip():
+        export_directory, export_error = await async_export_bundle(
+            hass, configured, {yaml_name: yaml_text}
+        )
     return FirmwareResult(
         slug=slug,
         directory=directory,
@@ -87,4 +101,6 @@ async def async_generate_firmware(
         bundle_url=signed_url(hass, slug, BUNDLE_NAME),
         command_count=len(commands),
         skipped=dict(catalog.skipped) if catalog else {},
+        export_directory=export_directory,
+        export_error=export_error,
     )

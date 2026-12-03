@@ -1,7 +1,11 @@
 """Write the generated firmware files and serve them for download.
 
-Files go to ``<config>/hass_obd2/<slug>/``. Nothing outside that directory is touched:
-not other ESPHome projects, not ``secrets.yaml``.
+Files always go to ``<config>/hass_obd2/<slug>/``, which is what the download links serve.
+That directory is only visible to Home Assistant: on Home Assistant OS ESPHome runs in a
+separate add-on container and cannot read it. So the YAML and the components can also be
+published into a user chosen *export folder* that ESPHome can see (for example a shared
+folder). Only the generated YAML files and ``obd2_components`` are written there: not other
+ESPHome projects, not ``secrets.yaml``.
 """
 
 from __future__ import annotations
@@ -70,6 +74,69 @@ def write_bundle(directory: Path, yaml_files: dict[str, str]) -> list[str]:
         written.append(name)
     (directory / BUNDLE_NAME).write_bytes(build_zip(files))
     return written
+
+
+def export_bundle(directory: Path, yaml_files: dict[str, str]) -> list[str]:
+    """Publish the YAML files and components straight into ``directory`` (blocking).
+
+    ESPHome expects the YAML and ``obd2_components`` side by side in its configuration
+    folder, so there is no per-vehicle subfolder and no zip here.
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    written: list[str] = []
+    for name, data in build_bundle_files(yaml_files).items():
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_bytes() != data:
+            target.write_bytes(data)
+        written.append(name)
+    return written
+
+
+def _export_directory(hass: HomeAssistant, configured: str) -> Path:
+    """Resolve the configured export folder; relative paths are inside the config dir."""
+    return Path(hass.config.path(configured))
+
+
+def _inside_config_dir(hass: HomeAssistant, directory: Path) -> bool:
+    """Return whether ``directory`` is the configuration folder or inside it (blocking)."""
+    try:
+        directory.resolve().relative_to(Path(hass.config.config_dir).resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def export_path_error(hass: HomeAssistant, configured: str) -> str | None:
+    """Return an error key if ``configured`` cannot be used as an export folder (blocking)."""
+    directory = _export_directory(hass, configured)
+    if not _inside_config_dir(hass, directory) and not hass.config.is_allowed_path(
+        str(directory)
+    ):
+        return "firmware_dir_not_allowed"
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        probe = directory / ".hass_obd2_write_test"
+        probe.write_bytes(b"")
+        probe.unlink()
+    except OSError:
+        return "firmware_dir_not_writable"
+    return None
+
+
+async def async_export_bundle(
+    hass: HomeAssistant, configured: str, yaml_files: dict[str, str]
+) -> tuple[Path | None, str | None]:
+    """Publish into the export folder. Returns ``(directory, None)`` or ``(None, error)``."""
+    error = await hass.async_add_executor_job(export_path_error, hass, configured)
+    if error:
+        return None, error
+    directory = _export_directory(hass, configured)
+    try:
+        await hass.async_add_executor_job(export_bundle, directory, yaml_files)
+    except OSError:
+        return None, "firmware_dir_not_writable"
+    return directory, None
 
 
 async def async_write_bundle(

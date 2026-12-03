@@ -61,6 +61,7 @@ from .const import (
     CONF_BIT_RATE,
     CONF_CATALOG_VERSION,
     CONF_DEVICE_NAME,
+    CONF_FIRMWARE_DIR,
     CONF_GITHUB_TOKEN,
     CONF_HOST,
     CONF_MAC,
@@ -82,6 +83,7 @@ from .const import (
     DOMAIN,
     VIN_READ_TIMEOUT,
 )
+from .firmware.delivery import export_path_error
 from .firmware.generator import slugify
 from .firmware.service import FirmwareResult, async_generate_firmware
 from .obdb.catalog import VehicleCatalog
@@ -334,6 +336,7 @@ class Obd2FlowBase(SignalSelectionMixin):
             "bundle_url": firmware.bundle_url,
             "commands": str(firmware.command_count),
             "skipped": str(sum(firmware.skipped.values())),
+            "export": _export_note(firmware),
         }
 
     async def async_step_signals_finish(self) -> ConfigFlowResult:
@@ -779,6 +782,21 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         )
 
 
+def _export_note(firmware: FirmwareResult) -> str:
+    """Describe the optional copy into the ESPHome export folder (markdown)."""
+    if firmware.export_directory is not None:
+        return (
+            f"The YAML and the `obd2_components` folder were also copied to "
+            f"`{firmware.export_directory}`.\n\n"
+        )
+    if firmware.export_error:
+        return (
+            f"The copy to the ESPHome export folder failed ({firmware.export_error}). "
+            "Use the downloads below, or fix the folder in the options.\n\n"
+        )
+    return ""
+
+
 class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
     """Change the selected signals and firmware settings later."""
 
@@ -836,9 +854,23 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> Any:
         """Edit the bus settings and the optional GitHub token."""
+        errors: dict[str, str] = {}
+        export_dir = ""
         if user_input is not None:
+            export_dir = (user_input.get(CONF_FIRMWARE_DIR) or "").strip()
+            if export_dir:
+                error = await self.hass.async_add_executor_job(
+                    export_path_error, self.hass, export_dir
+                )
+                if error:
+                    errors[CONF_FIRMWARE_DIR] = error
+        if user_input is not None and not errors:
             options = dict(self._entry_options())
             options[CONF_BIT_RATE] = int(user_input[CONF_BIT_RATE])
+            if export_dir:
+                options[CONF_FIRMWARE_DIR] = export_dir
+            else:
+                options.pop(CONF_FIRMWARE_DIR, None)
             options[CONF_REQUIRE_BUS_ACTIVITY] = user_input[CONF_REQUIRE_BUS_ACTIVITY]
             token = (user_input.get(CONF_GITHUB_TOKEN) or "").strip()
             if token:
@@ -846,9 +878,14 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
             else:
                 options.pop(CONF_GITHUB_TOKEN, None)
             return self.async_create_entry(data=options)
-        current = self._entry_options()
+        current = (
+            {**self._entry_options(), **user_input}
+            if user_input is not None
+            else self._entry_options()
+        )
         return self.async_show_form(
             step_id="settings",
+            errors=errors,
             data_schema=vol.Schema(
                 {
                     vol.Required(
@@ -864,6 +901,9 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
                         CONF_REQUIRE_BUS_ACTIVITY,
                         default=current.get(CONF_REQUIRE_BUS_ACTIVITY, True),
                     ): BooleanSelector(),
+                    vol.Optional(
+                        CONF_FIRMWARE_DIR, default=current.get(CONF_FIRMWARE_DIR, "")
+                    ): _text(),
                     vol.Optional(
                         CONF_GITHUB_TOKEN, default=current.get(CONF_GITHUB_TOKEN, "")
                     ): _text(),

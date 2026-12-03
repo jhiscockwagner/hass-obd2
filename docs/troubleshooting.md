@@ -17,6 +17,7 @@
 | Values from hours ago | They are unavailable after `max(10 × interval, 5 min)`. A value shown with `replayed: true` was received after an outage; `sampled_at` is when it was measured. |
 | Entities for removed signals | Delete them in the entity registry. |
 | ESPHome install fails with `twai_*_v2` link errors | You are using the stock `esp32_can` platform. The generated file uses `obd2_twai_can`; make sure the `obd2_components` folder was copied next to the YAML. |
+| I cannot find the firmware files from ESPHome (Home Assistant OS) | ESPHome runs in a separate container and cannot see `<config>/hass_obd2/`. Download the zip from the setup step, or set an *ESPHome export folder* in the options ([firmware.md](firmware.md#esphome-export-folder-optional)). |
 | ESPHome: `Component not found: obd2_isotp` | The `obd2_components` folder is not next to the YAML file. |
 | Logs | Add `custom_components.hass_obd2: debug` under `logger:` in `configuration.yaml`, and `logger: level: DEBUG` in the firmware YAML (USB or `esphome logs`). VINs are never logged in full. |
 | Diagnostics | *Settings → Devices & services → hass OBD2 → ⋮ → Download diagnostics*. |

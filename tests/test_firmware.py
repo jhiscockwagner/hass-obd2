@@ -19,6 +19,7 @@ from custom_components.hass_obd2.firmware.delivery import (
     COMPONENTS_SOURCE,
     build_bundle_files,
     build_zip,
+    export_bundle,
     write_bundle,
 )
 from custom_components.hass_obd2.firmware.generator import (
@@ -365,3 +366,14 @@ def test_generated_yaml_is_valid_esphome_config(
     assert "WARNING" not in result.stdout + result.stderr.replace(
         "WARNING Skipping", ""
     )
+
+
+def test_export_bundle_writes_yaml_and_components_side_by_side(tmp_path: Path) -> None:
+    secrets = tmp_path / "secrets.yaml"
+    secrets.write_text("wifi_ssid: keep\n")
+    export_bundle(tmp_path, {"obd2-board.yaml": "a: 1\n"})
+    export_bundle(tmp_path, {"obd2-board.yaml": "a: 2\n"})
+    assert (tmp_path / "obd2-board.yaml").read_text() == "a: 2\n"
+    assert (tmp_path / "obd2_components" / "obd2_isotp" / "isotp_core.h").is_file()
+    assert not (tmp_path / BUNDLE_NAME).exists()
+    assert secrets.read_text() == "wifi_ssid: keep\n"

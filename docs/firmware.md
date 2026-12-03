@@ -47,9 +47,15 @@ Each OBDb command becomes one `obd2_isotp` command with its CAN IDs, service and
 
 Addressing: 11-bit commands use `hdr` as the request ID and `rax` (default `hdr + 8`) as the reply ID. 29-bit commands (a 4-digit `hdr`, or `pri`/`tst` set) use `pri << 24 | hdr << 8 | tst` for requests (defaults 0x18 and 0xF1), and `rax` (six digits or fewer under the command's priority, or the whole ID with eight digits) for replies. `eax` adds an extended-address byte to every frame.
 
+### ESPHome export folder (optional)
+
+*Options → Bus and GitHub settings → ESPHome export folder.* When set, every generation also writes `<device-name>.yaml` and `obd2_components/` straight into that folder, side by side as ESPHome expects (no subfolder, no zip). Nothing else in the folder is touched. The folder must be somewhere Home Assistant may write: inside the configuration directory, `/media`, or a path listed under `homeassistant: allowlist_external_dirs` in `configuration.yaml`; a relative path is taken relative to the configuration directory. On Home Assistant OS pick a folder that the ESPHome add-on can also see; if you are not sure one exists, use the zip download instead. A failed copy never blocks setup: the downloads always work because they are served from `<config>/hass_obd2/`.
+
 ## 3. Compile and flash
 
-1. Copy `<device-name>.yaml` and the `obd2_components` folder into your ESPHome configuration directory (for the Home Assistant add-on that is `/config/esphome/`). Extract the zip there, or copy the folder from `<config>/hass_obd2/<device-name>/`. A Samba or File editor share makes this easy.
+1. Get `<device-name>.yaml` and the `obd2_components` folder into your ESPHome configuration directory. Extract the zip there.
+   * **Home Assistant OS / Supervised:** ESPHome runs in its own add-on container and cannot read `<config>/hass_obd2/`, so do not look for the files there. Use the **zip download** from the setup step (or the YAML text box) and upload it with the ESPHome add-on's file access (Samba share *addon_configs*, or the File editor / Studio Code Server add-on). Alternatively set an **ESPHome export folder** (see below) so Home Assistant copies the files for you.
+   * **Container / Core installs** where ESPHome shares the Home Assistant configuration volume: copy from `<config>/hass_obd2/<device-name>/`, or set the export folder to your ESPHome directory.
 2. Open the ESPHome dashboard (Device Builder), choose the new file and **Install**. The first installation over USB: connect the board's USB port and choose *Plug into this computer*, or `esphome run <device-name>.yaml` from a shell.
 3. Later installations can use *Wirelessly* once the device is on Wi-Fi.
 4. When the board is in the vehicle and the bus is active, the LED turns green once Home Assistant has connected.

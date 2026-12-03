@@ -26,6 +26,7 @@ CONF_SHOW_HIDDEN: Final = "show_hidden"
 CONF_BIT_RATE: Final = "bit_rate"
 CONF_REQUIRE_BUS_ACTIVITY: Final = "require_bus_activity"
 CONF_GITHUB_TOKEN: Final = "github_token"
+CONF_FIRMWARE_DIR: Final = "firmware_dir"
 CONF_CATALOG_VERSION: Final = "catalog_version"
 
 DEFAULT_PORT: Final = 6053

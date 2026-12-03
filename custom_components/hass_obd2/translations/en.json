@@ -38,7 +38,7 @@
       },
       "vin_hardware_intro": {
         "title": "VIN probe firmware",
-        "description": "A stock device cannot read the VIN. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}`. Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue. The firmware reads Mode 09 PID 02 once and this integration clears the one-shot flag afterwards."
+        "description": "A stock device cannot read the VIN. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}` (only visible to Home Assistant; on Home Assistant OS use the links above). Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue. The firmware reads Mode 09 PID 02 once and this integration clears the one-shot flag afterwards."
       },
       "vin_hardware_read": {
         "title": "Read the VIN",
@@ -99,7 +99,7 @@
       },
       "firmware": {
         "title": "ESPHome firmware",
-        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`:\n\n- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
+        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`. That folder is only visible to Home Assistant; on Home Assistant OS the ESPHome add-on cannot read it, so use the downloads below or set an ESPHome export folder in the options.\n\n{export}- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
         "data": {
           "yaml": "ESPHome YAML"
         }
@@ -219,12 +219,16 @@
         "data": {
           "bit_rate": "CAN bit rate (bit/s)",
           "require_bus_activity": "Only poll while the bus is active",
+          "firmware_dir": "ESPHome export folder (optional)",
           "github_token": "GitHub token (optional, raises the API rate limit)"
+        },
+        "data_description": {
+          "firmware_dir": "Also copy the generated YAML and the obd2_components folder into this folder, e.g. a folder ESPHome can read. On Home Assistant OS ESPHome runs in its own add-on and cannot see the Home Assistant configuration folder. Leave empty to only use the downloads."
         }
       },
       "firmware": {
         "title": "ESPHome firmware",
-        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`:\n\n- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
+        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`. That folder is only visible to Home Assistant; on Home Assistant OS the ESPHome add-on cannot read it, so use the downloads below or set an ESPHome export folder in the options.\n\n{export}- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
         "data": {
           "yaml": "ESPHome YAML"
         }
@@ -295,7 +299,9 @@
       "no_results": "Nothing matched",
       "rate_limited": "GitHub rate limit reached. Try again later or add a GitHub token in the options",
       "github_unavailable": "OBDb could not be reached",
-      "no_signals": "That repository has no signal definitions for this model year"
+      "no_signals": "That repository has no signal definitions for this model year",
+      "firmware_dir_not_allowed": "That folder is not allowed. Add it to allowlist_external_dirs in configuration.yaml or use a folder inside the configuration directory",
+      "firmware_dir_not_writable": "Home Assistant cannot write to that folder"
     },
     "abort": {
       "rate_limited": "GitHub rate limit reached. Try again later",

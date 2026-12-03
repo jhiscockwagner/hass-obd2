@@ -640,3 +640,57 @@ async def test_reconfigure_vehicle_keeps_vin_and_selection(
         set(config_entry.options[CONF_SIGNALS])
     )
     assert SOURCE_RECONFIGURE == "reconfigure"
+
+
+@pytest.mark.usefixtures("obdb_http")
+async def test_options_firmware_export_folder(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    fake_device: FakeDevice,
+    tmp_path: Path,
+) -> None:
+    """The YAML and components are also published to a folder ESPHome can read."""
+    export = tmp_path / "esphome"
+    result = await init_options(hass, config_entry, fake_device)
+    flow_id = result["flow_id"]
+    await menu_options(hass, flow_id, "settings")
+    result = await hass.config_entries.options.async_configure(
+        flow_id,
+        {
+            "bit_rate": "500000",
+            "require_bus_activity": True,
+            "firmware_dir": str(export),
+        },
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert config_entry.options["firmware_dir"] == str(export)
+
+    result = await hass.config_entries.options.async_init(config_entry.entry_id)
+    result = await menu_options(hass, result["flow_id"], "firmware")
+    assert result["step_id"] == "firmware"
+    assert str(export) in result["description_placeholders"]["export"]
+    assert (export / "obd2-board.yaml").is_file()
+    assert (export / "obd2_components" / "obd2_twai_can" / "canbus.py").is_file()
+    # The download copy stays available.
+    assert (tmp_path / "hass_obd2" / "obd2-board" / "obd2-board.yaml").is_file()
+
+
+@pytest.mark.usefixtures("obdb_http")
+async def test_options_firmware_export_folder_not_allowed(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    fake_device: FakeDevice,
+) -> None:
+    result = await init_options(hass, config_entry, fake_device)
+    flow_id = result["flow_id"]
+    await menu_options(hass, flow_id, "settings")
+    result = await hass.config_entries.options.async_configure(
+        flow_id,
+        {
+            "bit_rate": "500000",
+            "require_bus_activity": True,
+            "firmware_dir": "/not-allowed-by-ha/esphome",
+        },
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"firmware_dir": "firmware_dir_not_allowed"}
