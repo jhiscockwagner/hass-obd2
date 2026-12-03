@@ -1,0 +1,1 @@
+"""ESPHome firmware configuration generation."""

@@ -1,0 +1,1145 @@
+{
+ "7D4.7DC.2101": [
+  {
+   "expected_values": {
+    "ELANTRA_STEER_ANGLE_V2": -0.1
+   },
+   "response": "7DC101761010DF500FF\n7DC21FF030000000000\n7DC220000151A640000\n7DC2300006400000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_STEER_ANGLE_V2": -0.1
+   },
+   "response": "7DC101761010E4B01FF\n7DC21FF0300000100FF\n7DC22FF001616640000\n7DC2300006400000000"
+  }
+ ],
+ "7E0.0101": [
+  {
+   "expected_values": {
+    "ACRF_RDY": 0,
+    "ACRF_SUP": 0,
+    "AIR_RDY": 0,
+    "AIR_SUP": 0,
+    "CAT_RDY": 0,
+    "CAT_SUP": 1,
+    "CCM_RDY": 0,
+    "CCM_SUP": 1,
+    "CIM_SUP": "SPARK",
+    "DTC_CNT": 0,
+    "EGR_RDY": 0,
+    "EGR_SUP": 1,
+    "EVAP_RDY": 0,
+    "EVAP_SUP": 1,
+    "FUEL_RDY": 0,
+    "FUEL_SUP": 1,
+    "HCAT_RDY": 0,
+    "HCAT_SUP": 0,
+    "HTR_RDY": 0,
+    "HTR_SUP": 1,
+    "MIL": 0,
+    "MIS_RDY": 0,
+    "MIS_SUP": 1,
+    "O2S_RDY": 0,
+    "O2S_SUP": 1
+   },
+   "response": "7E80641010007E500"
+  },
+  {
+   "expected_values": {
+    "ACRF_RDY": 0,
+    "ACRF_SUP": 0,
+    "AIR_RDY": 0,
+    "AIR_SUP": 0,
+    "CAT_RDY": 0,
+    "CAT_SUP": 1,
+    "CCM_RDY": 0,
+    "CCM_SUP": 1,
+    "CIM_SUP": "SPARK",
+    "DTC_CNT": 0,
+    "EGR_RDY": 0,
+    "EGR_SUP": 1,
+    "EVAP_RDY": 1,
+    "EVAP_SUP": 1,
+    "FUEL_RDY": 0,
+    "FUEL_SUP": 1,
+    "HCAT_RDY": 0,
+    "HCAT_SUP": 0,
+    "HTR_RDY": 0,
+    "HTR_SUP": 1,
+    "MIL": 0,
+    "MIS_RDY": 0,
+    "MIS_SUP": 1,
+    "O2S_RDY": 0,
+    "O2S_SUP": 1
+   },
+   "response": "7E80641010007E504"
+  },
+  {
+   "expected_values": {
+    "ACRF_RDY": 0,
+    "ACRF_SUP": 0,
+    "AIR_RDY": 0,
+    "AIR_SUP": 0,
+    "CAT_RDY": 1,
+    "CAT_SUP": 1,
+    "CCM_RDY": 0,
+    "CCM_SUP": 1,
+    "CIM_SUP": "SPARK",
+    "DTC_CNT": 0,
+    "EGR_RDY": 0,
+    "EGR_SUP": 1,
+    "EVAP_RDY": 1,
+    "EVAP_SUP": 1,
+    "FUEL_RDY": 0,
+    "FUEL_SUP": 1,
+    "HCAT_RDY": 0,
+    "HCAT_SUP": 0,
+    "HTR_RDY": 0,
+    "HTR_SUP": 1,
+    "MIL": 0,
+    "MIS_RDY": 0,
+    "MIS_SUP": 1,
+    "O2S_RDY": 1,
+    "O2S_SUP": 1
+   },
+   "response": "7E80641010007E525"
+  }
+ ],
+ "7E0.0103": [
+  {
+   "expected_values": {
+    "FUELSYS1": "CL",
+    "FUELSYS2": "OFF"
+   },
+   "response": "7E80441030200"
+  }
+ ],
+ "7E0.0104": [
+  {
+   "expected_values": {
+    "LOAD_PCT": 12.15686
+   },
+   "response": "7E80341041F"
+  },
+  {
+   "expected_values": {
+    "LOAD_PCT": 56.07843
+   },
+   "response": "7E80341048F"
+  }
+ ],
+ "7E0.0105": [
+  {
+   "expected_values": {
+    "ECT": 50
+   },
+   "response": "7E80341055A"
+  },
+  {
+   "expected_values": {
+    "ECT": 93
+   },
+   "response": "7E803410585"
+  }
+ ],
+ "7E0.0106": [
+  {
+   "expected_values": {
+    "SHRTFT1": -6.25
+   },
+   "response": "7E803410678"
+  },
+  {
+   "expected_values": {
+    "SHRTFT1": 9.375
+   },
+   "response": "7E80341068C"
+  }
+ ],
+ "7E0.0107": [
+  {
+   "expected_values": {
+    "LONGFT1": -0.78125
+   },
+   "response": "7E80341077F"
+  },
+  {
+   "expected_values": {
+    "LONGFT1": 2.34375
+   },
+   "response": "7E803410783"
+  },
+  {
+   "expected_values": {
+    "LONGFT1": 3.125
+   },
+   "response": "7E803410784"
+  }
+ ],
+ "7E0.010C": [
+  {
+   "expected_values": {
+    "RPM": 0
+   },
+   "response": "7E804410C0000"
+  },
+  {
+   "expected_values": {
+    "RPM": 639
+   },
+   "response": "7E804410C09FC"
+  },
+  {
+   "expected_values": {
+    "RPM": 5564
+   },
+   "response": "7E804410C56F0"
+  }
+ ],
+ "7E0.010D": [
+  {
+   "expected_values": {
+    "VSS": 0
+   },
+   "response": "7E803410D00"
+  },
+  {
+   "expected_values": {
+    "VSS": 128
+   },
+   "response": "7E803410D80"
+  }
+ ],
+ "7E0.010E": [
+  {
+   "expected_values": {
+    "SPARKADV": 3
+   },
+   "response": "7E803410E86"
+  },
+  {
+   "expected_values": {
+    "SPARKADV": 4.5
+   },
+   "response": "7E803410E89"
+  },
+  {
+   "expected_values": {
+    "SPARKADV": 5.5
+   },
+   "response": "7E803410E8B"
+  },
+  {
+   "expected_values": {
+    "SPARKADV": 7
+   },
+   "response": "7E803410E8E"
+  }
+ ],
+ "7E0.010F": [
+  {
+   "expected_values": {
+    "IAT": 18
+   },
+   "response": "7E803410F3A"
+  },
+  {
+   "expected_values": {
+    "IAT": 22
+   },
+   "response": "7E803410F3E"
+  },
+  {
+   "expected_values": {
+    "IAT": 39
+   },
+   "response": "7E803410F4F"
+  },
+  {
+   "expected_values": {
+    "IAT": 41
+   },
+   "response": "7E803410F51"
+  },
+  {
+   "expected_values": {
+    "IAT": 54
+   },
+   "response": "7E803410F5E"
+  }
+ ],
+ "7E0.0110": [
+  {
+   "expected_values": {
+    "MAF": 1.94
+   },
+   "response": "7E804411000C2"
+  },
+  {
+   "expected_values": {
+    "MAF": 2.61
+   },
+   "response": "7E80441100105"
+  },
+  {
+   "expected_values": {
+    "MAF": 23.01
+   },
+   "response": "7E804411008FD"
+  }
+ ],
+ "7E0.0111": [
+  {
+   "expected_values": {
+    "TP": 7.05882
+   },
+   "response": "7E803411112"
+  },
+  {
+   "expected_values": {
+    "TP": 12.15686
+   },
+   "response": "7E80341111F"
+  },
+  {
+   "expected_values": {
+    "TP": 15.29412
+   },
+   "response": "7E803411127"
+  },
+  {
+   "expected_values": {
+    "TP": 16.86275
+   },
+   "response": "7E80341112B"
+  },
+  {
+   "expected_values": {
+    "TP": 17.2549
+   },
+   "response": "7E80341112C"
+  },
+  {
+   "expected_values": {
+    "TP": 19.21569
+   },
+   "response": "7E803411131"
+  },
+  {
+   "expected_values": {
+    "TP": 20
+   },
+   "response": "7E803411133"
+  }
+ ],
+ "7E0.0113": [
+  {
+   "expected_values": {
+    "O2S11_EXISTS": 1,
+    "O2S12_EXISTS": 1,
+    "O2S13_EXISTS": 0,
+    "O2S14_EXISTS": 0,
+    "O2S21_EXISTS": 0,
+    "O2S22_EXISTS": 0,
+    "O2S23_EXISTS": 0,
+    "O2S24_EXISTS": 0
+   },
+   "response": "7E803411303"
+  }
+ ],
+ "7E0.0115": [
+  {
+   "expected_values": {
+    "O2S12": 0.035
+   },
+   "response": "7E804411507FF"
+  },
+  {
+   "expected_values": {
+    "O2S12": 0.37
+   },
+   "response": "7E80441154AFF"
+  }
+ ],
+ "7E0.011C": [
+  {
+   "expected_values": {
+    "OBDSUP": "OBD II"
+   },
+   "response": "7E803411C01"
+  }
+ ],
+ "7E0.011F": [
+  {
+   "expected_values": {
+    "RUNTM": 67
+   },
+   "response": "7E804411F0043"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 87
+   },
+   "response": "7E804411F0057"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 150
+   },
+   "response": "7E804411F0096"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 245
+   },
+   "response": "7E804411F00F5"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 364
+   },
+   "response": "7E804411F016C"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 414
+   },
+   "response": "7E804411F019E"
+  }
+ ],
+ "7E0.0121": [
+  {
+   "expected_values": {
+    "MIL_DIST": 0
+   },
+   "response": "7E80441210000"
+  }
+ ],
+ "7E0.0124": [
+  {
+   "expected_values": {
+    "LAMBDA11_VOLT": 0.94745,
+    "O2S11_VOLT": 1.82617
+   },
+   "response": "7E806412479463A70"
+  },
+  {
+   "expected_values": {
+    "LAMBDA11_VOLT": 0.95621,
+    "O2S11_VOLT": 1.875
+   },
+   "response": "7E80641247A653C00"
+  },
+  {
+   "expected_values": {
+    "LAMBDA11_VOLT": 0.96786,
+    "O2S11_VOLT": 1.91895
+   },
+   "response": "7E80641247BE33D68"
+  },
+  {
+   "expected_values": {
+    "LAMBDA11_VOLT": 0.96884,
+    "O2S11_VOLT": 1.9043
+   },
+   "response": "7E80641247C033CF0"
+  },
+  {
+   "expected_values": {
+    "LAMBDA11_VOLT": 1.04861,
+    "O2S11_VOLT": 2.11426
+   },
+   "response": "7E8064124863943A8"
+  }
+ ],
+ "7E0.012E": [
+  {
+   "expected_values": {
+    "EVAP_PCT": 0
+   },
+   "response": "7E803412E00"
+  },
+  {
+   "expected_values": {
+    "EVAP_PCT": 10.58824
+   },
+   "response": "7E803412E1B"
+  },
+  {
+   "expected_values": {
+    "EVAP_PCT": 10.98039
+   },
+   "response": "7E803412E1C"
+  },
+  {
+   "expected_values": {
+    "EVAP_PCT": 13.33333
+   },
+   "response": "7E803412E22"
+  }
+ ],
+ "7E0.012F": [
+  {
+   "expected_values": {
+    "FLI": 40.39216
+   },
+   "response": "7E803412F67"
+  },
+  {
+   "expected_values": {
+    "FLI": 100
+   },
+   "response": "7E803412FFF"
+  }
+ ],
+ "7E0.0130": [
+  {
+   "expected_values": {
+    "WARM_UPS": 5
+   },
+   "response": "7E803413005"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 6
+   },
+   "response": "7E803413006"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 17
+   },
+   "response": "7E803413011"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 47
+   },
+   "response": "7E80341302F"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 48
+   },
+   "response": "7E803413030"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 52
+   },
+   "response": "7E803413034"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 66
+   },
+   "response": "7E803413042"
+  }
+ ],
+ "7E0.0131": [
+  {
+   "expected_values": {
+    "CLR_DIST": 0
+   },
+   "response": "7E80441310000"
+  },
+  {
+   "expected_values": {
+    "CLR_DIST": 255
+   },
+   "response": "7E804413100FF"
+  },
+  {
+   "expected_values": {
+    "CLR_DIST": 1792
+   },
+   "response": "7E80441310700"
+  }
+ ],
+ "7E0.0132": [
+  {
+   "expected_values": {
+    "EVAP_VP": 0.016
+   },
+   "response": "7E80441320040"
+  },
+  {
+   "expected_values": {
+    "EVAP_VP": 0.06475
+   },
+   "response": "7E80441320103"
+  },
+  {
+   "expected_values": {
+    "EVAP_VP": -0.06525
+   },
+   "response": "7E8044132FEFB"
+  },
+  {
+   "expected_values": {
+    "EVAP_VP": -0.049
+   },
+   "response": "7E8044132FF3C"
+  }
+ ],
+ "7E0.0133": [
+  {
+   "expected_values": {
+    "BARO": 99
+   },
+   "response": "7E803413363"
+  },
+  {
+   "expected_values": {
+    "BARO": 101
+   },
+   "response": "7E803413365"
+  }
+ ],
+ "7E0.013C": [
+  {
+   "expected_values": {
+    "CATEMP11": 86.4
+   },
+   "response": "7E804413C04F0"
+  },
+  {
+   "expected_values": {
+    "CATEMP11": 155.7
+   },
+   "response": "7E804413C07A5"
+  },
+  {
+   "expected_values": {
+    "CATEMP11": 170.7
+   },
+   "response": "7E804413C083B"
+  },
+  {
+   "expected_values": {
+    "CATEMP11": 309.3
+   },
+   "response": "7E804413C0DA5"
+  },
+  {
+   "expected_values": {
+    "CATEMP11": 375
+   },
+   "response": "7E804413C1036"
+  },
+  {
+   "expected_values": {
+    "CATEMP11": 497.5
+   },
+   "response": "7E804413C14FF"
+  }
+ ],
+ "7E0.013E": [
+  {
+   "expected_values": {
+    "CATEMP12": 86.4
+   },
+   "response": "7E804413E04F0"
+  },
+  {
+   "expected_values": {
+    "CATEMP12": 155.6
+   },
+   "response": "7E804413E07A4"
+  },
+  {
+   "expected_values": {
+    "CATEMP12": 170.6
+   },
+   "response": "7E804413E083A"
+  },
+  {
+   "expected_values": {
+    "CATEMP12": 308.7
+   },
+   "response": "7E804413E0D9F"
+  },
+  {
+   "expected_values": {
+    "CATEMP12": 374.9
+   },
+   "response": "7E804413E1035"
+  },
+  {
+   "expected_values": {
+    "CATEMP12": 497.1
+   },
+   "response": "7E804413E14FB"
+  }
+ ],
+ "7E0.0141": [
+  {
+   "expected_values": {
+    "ACRFCMPL": 0,
+    "ACRF_ENA": 0,
+    "AIR_CMPL": 0,
+    "AIR_ENA": 0,
+    "CAT_CMPL": 1,
+    "CAT_ENA": 1,
+    "CCM_CMPL": 0,
+    "CCM_ENA": 1,
+    "CIM_SUP_FLAG": "SPARK",
+    "EGR_CMPL": 1,
+    "EGR_ENA": 1,
+    "EVAPCMPL": 1,
+    "EVAP_ENA": 1,
+    "FUEL_CMPL": 0,
+    "FUEL_ENA": 1,
+    "HCATCMPL": 0,
+    "HCAT_ENA": 0,
+    "HTR_CMPL": 1,
+    "HTR_ENA": 1,
+    "MIS_CMPL": 0,
+    "MIS_ENA": 1,
+    "O2S_CMPL": 1,
+    "O2S_ENA": 1
+   },
+   "response": "7E80641410007E5E5"
+  }
+ ],
+ "7E0.0142": [
+  {
+   "expected_values": {
+    "VPWR": 11.623
+   },
+   "response": "7E80441422D67"
+  },
+  {
+   "expected_values": {
+    "VPWR": 13.05
+   },
+   "response": "7E804414232FA"
+  },
+  {
+   "expected_values": {
+    "VPWR": 14.376
+   },
+   "response": "7E80441423828"
+  }
+ ],
+ "7E0.0143": [
+  {
+   "expected_values": {
+    "LOAD_ABS": 24.31373
+   },
+   "response": "7E8044143003E"
+  },
+  {
+   "expected_values": {
+    "LOAD_ABS": 25.4902
+   },
+   "response": "7E80441430041"
+  },
+  {
+   "expected_values": {
+    "LOAD_ABS": 30.19608
+   },
+   "response": "7E8044143004D"
+  },
+  {
+   "expected_values": {
+    "LOAD_ABS": 32.15686
+   },
+   "response": "7E80441430052"
+  }
+ ],
+ "7E0.0144": [
+  {
+   "expected_values": {
+    "EQ_RAT": 0.99609
+   },
+   "response": "7E80441447F80"
+  },
+  {
+   "expected_values": {
+    "EQ_RAT": 0.99707
+   },
+   "response": "7E80441447FA0"
+  }
+ ],
+ "7E0.0145": [
+  {
+   "expected_values": {
+    "TP_R": 0
+   },
+   "response": "7E803414500"
+  },
+  {
+   "expected_values": {
+    "TP_R": 0.39216
+   },
+   "response": "7E803414501"
+  }
+ ],
+ "7E0.0146": [
+  {
+   "expected_values": {
+    "AAT": 6
+   },
+   "response": "7E80341462E"
+  },
+  {
+   "expected_values": {
+    "AAT": 11
+   },
+   "response": "7E803414633"
+  },
+  {
+   "expected_values": {
+    "AAT": 14
+   },
+   "response": "7E803414636"
+  },
+  {
+   "expected_values": {
+    "AAT": 15
+   },
+   "response": "7E803414637"
+  },
+  {
+   "expected_values": {
+    "AAT": 24
+   },
+   "response": "7E803414640"
+  }
+ ],
+ "7E0.014D": [
+  {
+   "expected_values": {
+    "MIL_TIME": 0
+   },
+   "response": "7E804414D0000"
+  }
+ ],
+ "7E0.014E": [
+  {
+   "expected_values": {
+    "CLR_TIME": 100
+   },
+   "response": "7E804414E0064"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 257
+   },
+   "response": "7E804414E0101"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 773
+   },
+   "response": "7E804414E0305"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 1504
+   },
+   "response": "7E804414E05E0"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 1507
+   },
+   "response": "7E804414E05E3"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 1545
+   },
+   "response": "7E804414E0609"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 1704
+   },
+   "response": "7E804414E06A8"
+  },
+  {
+   "expected_values": {
+    "CLR_TIME": 2722
+   },
+   "response": "7E804414E0AA2"
+  }
+ ],
+ "7E0.7E8.2101|f=-2020": [
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_ENGINE_IDLE_RPM": 10,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE": 2,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE_AFTER_IGNITION": 129,
+    "ELANTRA_COOLANT_T_SENSOR_VOLTAGE": 0,
+    "ELANTRA_ENGINE_COOLANT_T": -48,
+    "ELANTRA_ENGINE_OIL_T": -48,
+    "ELANTRA_ENGINE_RPM": 7248,
+    "ELANTRA_IAT_SENSOR_VOLTAGE": 0,
+    "ELANTRA_INTAKE_AIR_T": -48,
+    "ELANTRA_INTAKE_MANIFOLD_ABSOLUTE_PRESSURE": 0,
+    "ELANTRA_MAP_SENSOR_VOLTAGE": 0
+   },
+   "response": "7E810266101FF010000\n7E821550281407101A0\n7E82204060000000000\n7E82300000000000000\n7E82400000000000000\n7E82500000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_ENGINE_IDLE_RPM": 10,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE": 2,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE_AFTER_IGNITION": 129,
+    "ELANTRA_COOLANT_T_SENSOR_VOLTAGE": 0,
+    "ELANTRA_ENGINE_COOLANT_T": -48,
+    "ELANTRA_ENGINE_OIL_T": -48,
+    "ELANTRA_ENGINE_RPM": 7248,
+    "ELANTRA_IAT_SENSOR_VOLTAGE": 0,
+    "ELANTRA_INTAKE_AIR_T": -48,
+    "ELANTRA_INTAKE_MANIFOLD_ABSOLUTE_PRESSURE": 0,
+    "ELANTRA_MAP_SENSOR_VOLTAGE": 0
+   },
+   "response": "7E810266101FF010000\n7E821550281407101A0\n7E82204070000000000\n7E82300000000000000\n7E82400000000000000\n7E82500000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_ENGINE_IDLE_RPM": 10,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE": 2,
+    "ELANTRA_CONTROL_MODULE_VOLTAGE_AFTER_IGNITION": 129,
+    "ELANTRA_COOLANT_T_SENSOR_VOLTAGE": 0,
+    "ELANTRA_ENGINE_COOLANT_T": -48,
+    "ELANTRA_ENGINE_OIL_T": -48,
+    "ELANTRA_ENGINE_RPM": 7248.25,
+    "ELANTRA_IAT_SENSOR_VOLTAGE": 0,
+    "ELANTRA_INTAKE_AIR_T": -48,
+    "ELANTRA_INTAKE_MANIFOLD_ABSOLUTE_PRESSURE": 0,
+    "ELANTRA_MAP_SENSOR_VOLTAGE": 0
+   },
+   "response": "7E810266101FF010000\n7E821550281417101A0\n7E82214070000000000\n7E82300000000000000\n7E82400000000000000\n7E82500000000000000"
+  }
+ ],
+ "7E0.7E8.2102|f=-2020": [
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 45098.5984,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 7144.2432,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43882.9056,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.13865,
+    "ELANTRA_OXYGEN_SENSOR_21": 1.02435,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E8214101EB00BD0127\n7E822000000A638B603\n7E8230000000000120C\n7E824D7112240D100BA\n7E825C57E00009A0400\n7E82600000006000600\n7E82706000600000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 6501.1712,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 45110.8864,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 7144.2432,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.27411,
+    "ELANTRA_OXYGEN_SENSOR_21": -0.18958,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E8215B010201FA01B1\n7E822000000AD280904\n7E82300000000001F1B\n7E824D7112240D200B8\n7E825C67B00009A0400\n7E82600000003000300\n7E82703000300000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 3784.704,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3159.6544,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.73259,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.18554,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821B3004A0014011E\n7E8220000004D1A8A02\n7E8230000000000120C\n7E82412110F40D200B5\n7E825C2860000161400\n7E82600320002000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 9646.8992,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 32544.3584,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 7144.2432,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43882.9056,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.75864,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.88368,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821B801D0016602AC\n7E822010000DC3F3A07\n7E82300000000002E2F\n7E8249B112240D100BB\n7E825C3820000EE5C00\n7E82600430006000600\n7E82706000600000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 15319.04,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3369.3696,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43253.76,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.80553,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.2168,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821C100500018011E\n7E822000000711C9B02\n7E8230000000000120C\n7E82449111040CE00BA\n7E825C28500009A04CD\n7E82604000002000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 37548.8512,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3159.6544,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.83679,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.25848,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821C7005800170121\n7E822000000DA1EFF02\n7E8230000000000120C\n7E824B3110F40D200B8\n7E825C38300009A0400\n7E82600000002000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 10485.76,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1090.3552,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 7354.7776,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.90452,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.05529,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821D4013102BC0216\n7E82202000064437708\n7E82300000000003233\n7E82405122340D20095\n7E825816000009A0400\n7E82600000008000800\n7E82708000800000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 3574.9888,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3788.8,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.91494,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.28453,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821D6005D00280122\n7E822000000111DCD02\n7E8230000000000120C\n7E82411111240D200B8\n7E825C2870000E82036\n7E826004D0802000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 49712.3328,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3369.3696,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43463.4752,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.9462,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.29495,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821DC005F00180123\n7E82200000004203103\n7E8230000000000120C\n7E824ED111040CF00B7\n7E825C67E00009A0400\n7E82600000003000300\n7E82703000300000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1058.4064,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3999.3344,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43463.4752,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.96183,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.321,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821DF00640043011F\n7E822000000CD1BBC02\n7E8230000000000120C\n7E82405121340CF009A\n7E825985400008E2000\n7E826004D0802000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1058.4064,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 4209.0496,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44512.0512,
+    "ELANTRA_OXYGEN_SENSOR_11": 0.97225,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.36268,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821E1006C0054011E\n7E822000000421CDD02\n7E8230000000000120C\n7E82405121440D40090\n7E8257B5F0000740F00\n7E82600000002000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1058.4064,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 5677.056,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 1.01914,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.38352,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821EA0070006B011C\n7E82200000080183702\n7E8230000000000120C\n7E82405121B40D2009B\n7E825875E00009A0400\n7E82600000002000200\n7E82702000200000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 10276.0448,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1090.3552,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 10290.7904,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44092.6208,
+    "ELANTRA_OXYGEN_SENSOR_11": 1.02956,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.26369,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821EC0159024F031C\n7E8220200004F3B9306\n7E82300000000003133\n7E82405123140D200A6\n7E825925E00009A0400\n7E82600000005000500\n7E82705000500000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1058.4064,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 3789.6192,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 44721.7664,
+    "ELANTRA_OXYGEN_SENSOR_11": 1.04519,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.46167,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821EF007F003A011E\n7E8220000005524C703\n7E8230000000000120C\n7E82405121240D500A1\n7E8258C5E00009A0400\n7E82600000003000300\n7E82703000300000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 11114.9056,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 32551.7312,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 9660.8256,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 43463.4752,
+    "ELANTRA_OXYGEN_SENSOR_11": 1.05561,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.5815,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821F101960230035D\n7E82202000071458D07\n7E82300000000003538\n7E8249B112E40CF00BC\n7E825C28800002CC434\n7E826004D0807000700\n7E82707000700000000\n7E82800000000000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COMMANDED_EVAPORATIVE_PURGE": 0,
+    "ELANTRA_FUEL_INJECTION_TIMING_1": 3774.8736,
+    "ELANTRA_FUEL_INJECTION_TIMING_2": 1058.4064,
+    "ELANTRA_FUEL_INJECTION_TIMING_3": 4628.48,
+    "ELANTRA_FUEL_INJECTION_TIMING_4": 40317.7472,
+    "ELANTRA_OXYGEN_SENSOR_11": 1.11813,
+    "ELANTRA_OXYGEN_SENSOR_21": 0.47209,
+    "ELANTRA_VSS_V2": 0
+   },
+   "response": "7E8103C61026F7EE70F\n7E821FD0081005E0120\n7E8220000000D1F2003\n7E8230000000000120C\n7E82405121640C00084\n7E8256F5E0000E20A43\n7E82604000003000300\n7E82703000300000000\n7E82800000000000000"
+  }
+ ],
+ "7E0.7E8.2104|f=-2020": [
+  {
+   "expected_values": {
+    "ELANTRA_COOLANT_FAN_HIGH_SPEED__1_8_": 0,
+    "ELANTRA_COOLANT_FAN_LOW_SPEED__1_8_": 0
+   },
+   "response": "7E8102F610404008053\n7E82100000000FEFF00\n7E82200000000000000\n7E82300000000000000\n7E82400000000000000\n7E82500000000550000\n7E82600000073000000"
+  },
+  {
+   "expected_values": {
+    "ELANTRA_COOLANT_FAN_HIGH_SPEED__1_8_": 0,
+    "ELANTRA_COOLANT_FAN_LOW_SPEED__1_8_": 0
+   },
+   "response": "7E8102F610404008053\n7E82100000000FFFF00\n7E82200000000000000\n7E82300000000000000\n7E82400000000000000\n7E82500000000570000\n7E82600000073000000"
+  }
+ ]
+}

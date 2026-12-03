@@ -1,0 +1,3336 @@
+{
+ "6F5.6FD.224899": [
+  {
+   "expected_values": {
+    "MACHE_HVDC_CHG_MAX_C": 500
+   },
+   "response": "6FD05624899C350"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVDC_CHG_MAX_C": null
+   },
+   "response": "6FD05624899FFFF"
+  }
+ ],
+ "6F5.6FD.22489D": [
+  {
+   "expected_values": {
+    "MACHE_HVDC_CHG_MAX_V": 469.9
+   },
+   "response": "6FD0562489D125B"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVDC_CHG_MAX_V": null
+   },
+   "response": "6FD0562489DFFFF"
+  }
+ ],
+ "726.72E.22280B": [
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 38
+   },
+   "response": "72E100C62280B6B0085\n72E21E0030C4E461000"
+  },
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 38
+   },
+   "response": "72E100C62280B6B0085\n72E21E003114E461100"
+  },
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 38
+   },
+   "response": "72E100C62280B6B008D\n72E214103074E467800"
+  },
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 37
+   },
+   "response": "72E100C62280B6B008D\n72E214103114D467900"
+  },
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 38
+   },
+   "response": "72E100C62280B6B0092\n72E218503164E46C400"
+  },
+  {
+   "expected_values": {
+    "MACHE_TYRE_T": 38
+   },
+   "response": "72E100C62280B6B0092\n72E2185031B4E46C500"
+  }
+ ],
+ "726.72E.222813": [
+  {
+   "expected_values": {
+    "MACHE_TP_FL": 31.4
+   },
+   "response": "72E056228130274"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_FL": 38.35
+   },
+   "response": "72E0562281302FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_FL": 38.4
+   },
+   "response": "72E056228130300"
+  }
+ ],
+ "726.72E.222814": [
+  {
+   "expected_values": {
+    "MACHE_TP_FR": 31.65
+   },
+   "response": "72E056228140279"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_FR": 38.35
+   },
+   "response": "72E0562281402FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_FR": 38.4
+   },
+   "response": "72E056228140300"
+  }
+ ],
+ "726.72E.222815": [
+  {
+   "expected_values": {
+    "MACHE_TP_RR": 33.05
+   },
+   "response": "72E056228150295"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_RR": 38.35
+   },
+   "response": "72E0562281502FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_RR": 38.4
+   },
+   "response": "72E056228150300"
+  }
+ ],
+ "726.72E.222816": [
+  {
+   "expected_values": {
+    "MACHE_TP_RL": 32.8
+   },
+   "response": "72E056228160290"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_RL": 38.35
+   },
+   "response": "72E0562281602FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_TP_RL": 38.4
+   },
+   "response": "72E056228160300"
+  }
+ ],
+ "726.72E.222817": [
+  {
+   "expected_values": {
+    "MACHE_TP_RRI": null
+   },
+   "response": "72E056228170BB8"
+  }
+ ],
+ "726.72E.222818": [
+  {
+   "expected_values": {
+    "MACHE_TP_RLI": null
+   },
+   "response": "72E056228180BB8"
+  }
+ ],
+ "726.72E.22401E": [
+  {
+   "expected_values": {
+    "MACHE_NORM_CUM_CHG_IGN_ON": 190.7
+   },
+   "response": "72E0562401E0773"
+  },
+  {
+   "expected_values": {
+    "MACHE_NORM_CUM_CHG_IGN_ON": 190.8
+   },
+   "response": "72E0562401E0774"
+  }
+ ],
+ "726.72E.224021": [
+  {
+   "expected_values": {
+    "MACHE_NORM_CUM_DCHG_BAT_ON": 16.8
+   },
+   "response": "72E0562402100A8"
+  }
+ ],
+ "726.72E.224025": [
+  {
+   "expected_values": {
+    "MACHE_BAT_QUIESCENT": 27
+   },
+   "response": "72E056240250806"
+  }
+ ],
+ "726.72E.224026": [
+  {
+   "expected_values": {
+    "MACHE_NORM_CUM_DCHG_BAT_OFF": 130.7
+   },
+   "response": "72E05624026051B"
+  }
+ ],
+ "726.72E.224027": [
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 1992
+   },
+   "response": "72E056240270053"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 2112
+   },
+   "response": "72E056240270058"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 9480
+   },
+   "response": "72E05624027018B"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 9528
+   },
+   "response": "72E05624027018D"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 9720
+   },
+   "response": "72E056240270195"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 9912
+   },
+   "response": "72E05624027019D"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 10032
+   },
+   "response": "72E0562402701A2"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 35304
+   },
+   "response": "72E0562402705BF"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 39000
+   },
+   "response": "72E056240270659"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_AGE": 39960
+   },
+   "response": "72E056240270681"
+  }
+ ],
+ "726.72E.224028": [
+  {
+   "expected_values": {
+    "MACHE_12V_SOC": 77
+   },
+   "response": "72E046240284D"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_SOC": 99
+   },
+   "response": "72E0462402863"
+  }
+ ],
+ "726.72E.22402A": [
+  {
+   "expected_values": {
+    "MACHE_12V_V": 11.8
+   },
+   "response": "72E0462402A74"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_V": 15.1
+   },
+   "response": "72E0462402AB6"
+  }
+ ],
+ "726.72E.22402B": [
+  {
+   "expected_values": {
+    "MACHE_12V_A": 0
+   },
+   "response": "72E0462402B7F"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 1
+   },
+   "response": "72E0462402B80"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 2
+   },
+   "response": "72E0462402B81"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 3
+   },
+   "response": "72E0462402B82"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 4
+   },
+   "response": "72E0462402B83"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 5
+   },
+   "response": "72E0462402B84"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 6
+   },
+   "response": "72E0462402B85"
+  },
+  {
+   "expected_values": {
+    "MACHE_12V_A": 7
+   },
+   "response": "72E0462402B86"
+  }
+ ],
+ "726.72E.2240D1": [
+  {
+   "expected_values": {
+    "MACHE_AUX_12V_BAT_CTRL": 0
+   },
+   "response": "72E046240D100"
+  }
+ ],
+ "726.72E.2241A9": [
+  {
+   "expected_values": {
+    "MACHE_BAT_CAP_TOO_LOW": 0,
+    "MACHE_BAT_CURRENT_TOO_HIGH": 0,
+    "MACHE_BAT_REFRESH_CYCLE": 0,
+    "MACHE_BAT_ST_CHG_TOO_LOW": 0,
+    "MACHE_BAT_T_TOO_LOW_AUTO": 0,
+    "MACHE_BAT_V_TOO_LOW_AUTO": 1,
+    "MACHE_BAT_V_TOO_LOW_COLD": 1,
+    "MACHE_BAT_V_TOO_LOW_START": 0
+   },
+   "response": "72E076241A903080000"
+  }
+ ],
+ "726.72E.2241E8": [
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_V": 14.1
+   },
+   "response": "72E046241E8A2"
+  },
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_V": 14.2
+   },
+   "response": "72E046241E8A4"
+  },
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_V": 14.25
+   },
+   "response": "72E046241E8A5"
+  },
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_V": 14.3
+   },
+   "response": "72E046241E8A6"
+  }
+ ],
+ "726.72E.224209": [
+  {
+   "expected_values": {
+    "MACHE_BAT_CURRENT": -97.25
+   },
+   "response": "72E07624209FFFE7B20"
+  },
+  {
+   "expected_values": {
+    "MACHE_BAT_CURRENT": -97
+   },
+   "response": "72E07624209FFFE7C00"
+  },
+  {
+   "expected_values": {
+    "MACHE_BAT_CURRENT": -93.75
+   },
+   "response": "72E07624209FFFE89E0"
+  },
+  {
+   "expected_values": {
+    "MACHE_BAT_CURRENT": -83
+   },
+   "response": "72E07624209FFFEB480"
+  }
+ ],
+ "726.72E.22420A": [
+  {
+   "expected_values": {
+    "MACHE_BAT_ST_DETECTION": 3
+   },
+   "response": "72E0462420A03"
+  }
+ ],
+ "726.72E.22423C": [
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_CURRENT": 2.25
+   },
+   "response": "72E0562423C0048"
+  },
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_CURRENT": 4.375
+   },
+   "response": "72E0562423C008C"
+  },
+  {
+   "expected_values": {
+    "MACHE_VEH_BAT_B_CURRENT": 9.375
+   },
+   "response": "72E0562423C012C"
+  }
+ ],
+ "730.738.22330C": [
+  {
+   "expected_values": {
+    "MACHE_STEER_SHFT_TQ": -2.7
+   },
+   "response": "7380462330C64"
+  },
+  {
+   "expected_values": {
+    "MACHE_STEER_SHFT_TQ": 0
+   },
+   "response": "7380462330C7F"
+  },
+  {
+   "expected_values": {
+    "MACHE_STEER_SHFT_TQ": 0.4
+   },
+   "response": "7380462330C83"
+  }
+ ],
+ "730.738.22DD01": [
+  {
+   "expected_values": {
+    "MACHE_ODO_PSCM": 47573
+   },
+   "response": "7380662DD0100B9D5"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_PSCM": 47580
+   },
+   "response": "7380662DD0100B9DC"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_PSCM": 47582
+   },
+   "response": "7380662DD0100B9DE"
+  }
+ ],
+ "746.74E.224836": [
+  {
+   "expected_values": {
+    "MACHE_DCDC_LV_A": 14
+   },
+   "response": "74E046248360E"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_LV_A": 62
+   },
+   "response": "74E046248363E"
+  }
+ ],
+ "746.74E.22483A": [
+  {
+   "expected_values": {
+    "MACHE_DCDC_HV_A": 0.7
+   },
+   "response": "74E0462483A07"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_HV_A": 3.2
+   },
+   "response": "74E0462483A20"
+  }
+ ],
+ "746.74E.22483D": [
+  {
+   "expected_values": {
+    "MACHE_DCDC_ENABLED": 1
+   },
+   "response": "74E0562483D0186"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_ENABLED": 1
+   },
+   "response": "74E0562483D0191"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_ENABLED": 1
+   },
+   "response": "74E0562483D0192"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_ENABLED": 1
+   },
+   "response": "74E0562483D0193"
+  },
+  {
+   "expected_values": {
+    "MACHE_DCDC_ENABLED": 1
+   },
+   "response": "74E0562483D0195"
+  }
+ ],
+ "760.768.222B00": [
+  {
+   "expected_values": {
+    "MACHE_PARKING_BRAKE": 0
+   },
+   "response": "76807622B0000000000"
+  },
+  {
+   "expected_values": {
+    "MACHE_PARKING_BRAKE": 1
+   },
+   "response": "76807622B0080000000"
+  }
+ ],
+ "760.768.222B06": [
+  {
+   "expected_values": {
+    "MACHE_FR_VSS": 0
+   },
+   "response": "76804622B0600"
+  },
+  {
+   "expected_values": {
+    "MACHE_FR_VSS": 25
+   },
+   "response": "76804622B0619"
+  },
+  {
+   "expected_values": {
+    "MACHE_FR_VSS": 30
+   },
+   "response": "76804622B061E"
+  },
+  {
+   "expected_values": {
+    "MACHE_FR_VSS": 41
+   },
+   "response": "76804622B0629"
+  },
+  {
+   "expected_values": {
+    "MACHE_FR_VSS": 87
+   },
+   "response": "76804622B0657"
+  }
+ ],
+ "760.768.222B07": [
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 0
+   },
+   "response": "76804622B0700"
+  },
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 26
+   },
+   "response": "76804622B071A"
+  },
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 30
+   },
+   "response": "76804622B071E"
+  },
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 32
+   },
+   "response": "76804622B0720"
+  },
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 39
+   },
+   "response": "76804622B0727"
+  },
+  {
+   "expected_values": {
+    "MACHE_FL_VSS": 87
+   },
+   "response": "76804622B0757"
+  }
+ ],
+ "760.768.222B08": [
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 0
+   },
+   "response": "76804622B0800"
+  },
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 25
+   },
+   "response": "76804622B0819"
+  },
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 29
+   },
+   "response": "76804622B081D"
+  },
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 30
+   },
+   "response": "76804622B081E"
+  },
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 42
+   },
+   "response": "76804622B082A"
+  },
+  {
+   "expected_values": {
+    "MACHE_RR_VSS": 87
+   },
+   "response": "76804622B0857"
+  }
+ ],
+ "760.768.222B09": [
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 0
+   },
+   "response": "76804622B0900"
+  },
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 27
+   },
+   "response": "76804622B091B"
+  },
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 29
+   },
+   "response": "76804622B091D"
+  },
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 30
+   },
+   "response": "76804622B091E"
+  },
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 45
+   },
+   "response": "76804622B092D"
+  },
+  {
+   "expected_values": {
+    "MACHE_RL_VSS": 86
+   },
+   "response": "76804622B0956"
+  }
+ ],
+ "760.768.222B0B": [
+  {
+   "expected_values": {
+    "MACHE_YAW_RATE_SIG": 0
+   },
+   "response": "76805622B0B0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_YAW_RATE_SIG": 0.8
+   },
+   "response": "76805622B0B0004"
+  },
+  {
+   "expected_values": {
+    "MACHE_YAW_RATE_SIG": 8.4
+   },
+   "response": "76805622B0B002A"
+  },
+  {
+   "expected_values": {
+    "MACHE_YAW_RATE_SIG": 22.8
+   },
+   "response": "76805622B0B0072"
+  },
+  {
+   "expected_values": {
+    "MACHE_YAW_RATE_SIG": -0.4
+   },
+   "response": "76805622B0BFFFE"
+  }
+ ],
+ "760.768.222B0C": [
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 0
+   },
+   "response": "76805622B0C0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 1
+   },
+   "response": "76805622B0C0001"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 2
+   },
+   "response": "76805622B0C0002"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 3
+   },
+   "response": "76805622B0C0003"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 7
+   },
+   "response": "76805622B0C0007"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 39
+   },
+   "response": "76805622B0C0027"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_ANG": 77
+   },
+   "response": "76805622B0C004D"
+  }
+ ],
+ "760.768.222B0D": [
+  {
+   "expected_values": {
+    "MACHE_BRK_FL_P": 0
+   },
+   "response": "76805622B0D0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_BRK_FL_P": 2
+   },
+   "response": "76805622B0D0002"
+  }
+ ],
+ "760.768.222B11": [
+  {
+   "expected_values": {
+    "MACHE_LAT_G": 0.1
+   },
+   "response": "76805622B110005"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_G": -1
+   },
+   "response": "76805622B11FF3E"
+  },
+  {
+   "expected_values": {
+    "MACHE_LAT_G": -0.64
+   },
+   "response": "76805622B11FFE0"
+  }
+ ],
+ "760.768.223302": [
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": -17.1
+   },
+   "response": "768056233021DCD"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": -16.7
+   },
+   "response": "768056233021DD1"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": -0.1
+   },
+   "response": "768056233021E77"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": 2.4
+   },
+   "response": "768056233021E90"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": 5.3
+   },
+   "response": "768056233021EAD"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": 103.2
+   },
+   "response": "768056233022280"
+  },
+  {
+   "expected_values": {
+    "MACHE_BCM_STEER_ANG_ACT": 118.4
+   },
+   "response": "768056233022318"
+  }
+ ],
+ "760.768.22DD01": [
+  {
+   "expected_values": {
+    "MACHE_ODO_BCM": 42328
+   },
+   "response": "7680662DD0100A558"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_BCM": 42495
+   },
+   "response": "7680662DD0100A5FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_BCM": 42496
+   },
+   "response": "7680662DD0100A600"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_BCM": 78702
+   },
+   "response": "7680662DD0101336E"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_BCM": 118745
+   },
+   "response": "7680662DD0101CFD9"
+  }
+ ],
+ "760.768.22DD05": [
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 34
+   },
+   "response": "7680462DD054A"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 35
+   },
+   "response": "7680462DD054B"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 36
+   },
+   "response": "7680462DD054C"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 39
+   },
+   "response": "7680462DD054F"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 40
+   },
+   "response": "7680462DD0550"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTDOOR_T_BCM": 41
+   },
+   "response": "7680462DD0551"
+  }
+ ],
+ "764.76C.22A220": [
+  {
+   "expected_values": {
+    "MACHE_FSM_AUTOMATIC": 0.2
+   },
+   "response": "76C0562A2200002"
+  }
+ ],
+ "764.76C.22A224": [
+  {
+   "expected_values": {
+    "MACHE_CC_TGT_VSS": 0
+   },
+   "response": "76C0562A2240000"
+  },
+  {
+   "expected_values": {
+    "MACHE_CC_TGT_VSS": -82.8
+   },
+   "response": "76C0562A224FF1A"
+  },
+  {
+   "expected_values": {
+    "MACHE_CC_TGT_VSS": -14.4
+   },
+   "response": "76C0562A224FFD8"
+  },
+  {
+   "expected_values": {
+    "MACHE_CC_TGT_VSS": -3.6
+   },
+   "response": "76C0562A224FFF6"
+  }
+ ],
+ "764.76C.22DD01": [
+  {
+   "expected_values": {
+    "MACHE_ODO_FSM": 0
+   },
+   "response": "76C0662DD01000000"
+  }
+ ],
+ "7C7.2299AB": [
+  {
+   "expected_values": {
+    "MACHE_AC_COMP_A": 0
+   },
+   "response": "7CF056299AB0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_COMP_A": 3.90027
+   },
+   "response": "7CF056299AB04FE"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_COMP_A": 7.09861
+   },
+   "response": "7CF056299AB0916"
+  }
+ ],
+ "7E0.0101": [
+  {
+   "expected_values": {
+    "ACRF_RDY": 0,
+    "ACRF_SUP": 0,
+    "AIR_RDY": 0,
+    "AIR_SUP": 0,
+    "CAT_RDY": 0,
+    "CAT_SUP": 0,
+    "CCM_RDY": 0,
+    "CCM_SUP": 1,
+    "CIM_SUP": "SPARK",
+    "DTC_CNT": 0,
+    "EGR_RDY": 0,
+    "EGR_SUP": 1,
+    "EVAP_RDY": 0,
+    "EVAP_SUP": 0,
+    "FUEL_RDY": 1,
+    "FUEL_SUP": 1,
+    "HCAT_RDY": 0,
+    "HCAT_SUP": 0,
+    "HTR_RDY": 0,
+    "HTR_SUP": 0,
+    "MIL": 0,
+    "MIS_RDY": 0,
+    "MIS_SUP": 1,
+    "O2S_RDY": 0,
+    "O2S_SUP": 0
+   },
+   "response": "7E806410100278000"
+  }
+ ],
+ "7E0.0103": [
+  {
+   "expected_values": {
+    "FUELSYS1": "OFF",
+    "FUELSYS2": "OFF"
+   },
+   "response": "7E80441030000"
+  }
+ ],
+ "7E0.0105": [
+  {
+   "expected_values": {
+    "ECT": 15
+   },
+   "response": "7E803410537"
+  }
+ ],
+ "7E0.010D": [
+  {
+   "expected_values": {
+    "VSS": 0
+   },
+   "response": "7E803410D00"
+  },
+  {
+   "expected_values": {
+    "VSS": 88
+   },
+   "response": "7E803410D58"
+  }
+ ],
+ "7E0.0113": [
+  {
+   "expected_values": {
+    "O2S11_EXISTS": 0,
+    "O2S12_EXISTS": 0,
+    "O2S13_EXISTS": 0,
+    "O2S14_EXISTS": 0,
+    "O2S21_EXISTS": 0,
+    "O2S22_EXISTS": 0,
+    "O2S23_EXISTS": 0,
+    "O2S24_EXISTS": 0
+   },
+   "response": "7E803411300"
+  }
+ ],
+ "7E0.011C": [
+  {
+   "expected_values": {
+    "OBDSUP": "OBD & OBD II"
+   },
+   "response": "7E803411C03"
+  }
+ ],
+ "7E0.011F": [
+  {
+   "expected_values": {
+    "RUNTM": 0
+   },
+   "response": "7E804411F0000"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 188
+   },
+   "response": "7E804411F00BC"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 567
+   },
+   "response": "7E804411F0237"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 661
+   },
+   "response": "7E804411F0295"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 787
+   },
+   "response": "7E804411F0313"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 904
+   },
+   "response": "7E804411F0388"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 1103
+   },
+   "response": "7E804411F044F"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 1143
+   },
+   "response": "7E804411F0477"
+  },
+  {
+   "expected_values": {
+    "RUNTM": 1470
+   },
+   "response": "7E804411F05BE"
+  }
+ ],
+ "7E0.0121": [
+  {
+   "expected_values": {
+    "MIL_DIST": 0
+   },
+   "response": "7E80441210000"
+  }
+ ],
+ "7E0.012F": [
+  {
+   "expected_values": {
+    "FLI": null
+   },
+   "response": "7E803412F00"
+  }
+ ],
+ "7E0.0130": [
+  {
+   "expected_values": {
+    "WARM_UPS": 19
+   },
+   "response": "7E803413013"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 37
+   },
+   "response": "7E803413025"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 65
+   },
+   "response": "7E803413041"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 71
+   },
+   "response": "7E803413047"
+  },
+  {
+   "expected_values": {
+    "WARM_UPS": 255
+   },
+   "response": "7E8034130FF"
+  }
+ ],
+ "7E0.0131": [
+  {
+   "expected_values": {
+    "CLR_DIST": 0
+   },
+   "response": "7E80441310000"
+  },
+  {
+   "expected_values": {
+    "CLR_DIST": 255
+   },
+   "response": "7E804413100FF"
+  },
+  {
+   "expected_values": {
+    "CLR_DIST": 52939
+   },
+   "response": "7E8044131CECB"
+  },
+  {
+   "expected_values": {
+    "CLR_DIST": 4462
+   },
+   "response": "7EC044131116E"
+  }
+ ],
+ "7E0.0133": [
+  {
+   "expected_values": {
+    "BARO": 101
+   },
+   "response": "7E803413365"
+  }
+ ],
+ "7E0.0141": [
+  {
+   "expected_values": {
+    "ACRFCMPL": 0,
+    "ACRF_ENA": 0,
+    "AIR_CMPL": 0,
+    "AIR_ENA": 0,
+    "CAT_CMPL": 1,
+    "CAT_ENA": 1,
+    "CCM_CMPL": 1,
+    "CCM_ENA": 1,
+    "CIM_SUP_FLAG": "SPARK",
+    "EGR_CMPL": 0,
+    "EGR_ENA": 0,
+    "EVAPCMPL": 0,
+    "EVAP_ENA": 0,
+    "FUEL_CMPL": 1,
+    "FUEL_ENA": 1,
+    "HCATCMPL": 0,
+    "HCAT_ENA": 0,
+    "HTR_CMPL": 1,
+    "HTR_ENA": 1,
+    "MIS_CMPL": 0,
+    "MIS_ENA": 0,
+    "O2S_CMPL": 1,
+    "O2S_ENA": 1
+   },
+   "response": "7E806414100666161"
+  }
+ ],
+ "7E0.0142": [
+  {
+   "expected_values": {
+    "VPWR": 12.923
+   },
+   "response": "7E8044142327B"
+  },
+  {
+   "expected_values": {
+    "VPWR": 14.539
+   },
+   "response": "7E804414238CB"
+  },
+  {
+   "expected_values": {
+    "VPWR": 14.594
+   },
+   "response": "7E80441423902"
+  },
+  {
+   "expected_values": {
+    "VPWR": 14.862
+   },
+   "response": "7E80441423A0E"
+  }
+ ],
+ "7E0.0144": [
+  {
+   "expected_values": {
+    "EQ_RAT": 0
+   },
+   "response": "7E80441440000"
+  }
+ ],
+ "7E0.0146": [
+  {
+   "expected_values": {
+    "AAT": 10
+   },
+   "response": "7E803414632"
+  }
+ ],
+ "7E0.0149": [
+  {
+   "expected_values": {
+    "APP_D": 15.29412
+   },
+   "response": "7E803414927"
+  },
+  {
+   "expected_values": {
+    "APP_D": 16.07843
+   },
+   "response": "7E803414929"
+  },
+  {
+   "expected_values": {
+    "APP_D": 16.47059
+   },
+   "response": "7E80341492A"
+  },
+  {
+   "expected_values": {
+    "APP_D": 16.86275
+   },
+   "response": "7E80341492B"
+  }
+ ],
+ "7E0.014A": [
+  {
+   "expected_values": {
+    "APP_E": 7.45098
+   },
+   "response": "7E803414A13"
+  },
+  {
+   "expected_values": {
+    "APP_E": 7.84314
+   },
+   "response": "7E803414A14"
+  },
+  {
+   "expected_values": {
+    "APP_E": 8.23529
+   },
+   "response": "7E803414A15"
+  }
+ ],
+ "7E0.0167": [
+  {
+   "expected_values": {
+    "ECT_1": 15,
+    "ECT_1_SUP": 1,
+    "ECT_2": 18,
+    "ECT_2_SUP": 1
+   },
+   "response": "7E805416703373A"
+  }
+ ],
+ "7E0.019A": [
+  {
+   "expected_values": {
+    "EHEV_MODE": "CDM",
+    "EHEV_MODE_SUP": 1,
+    "HEV_BATT_A": 0,
+    "HEV_BATT_A_SUP": 1,
+    "HEV_BATT_V": 336,
+    "HEV_BATT_V_SUP": 1,
+    "HEV_MODE": "CSM",
+    "HEV_MODE_SUP": 0
+   },
+   "response": "7E81008419A0E025400\n7E8210000CCCCCCCCCC"
+  },
+  {
+   "expected_values": {
+    "EHEV_MODE": "CDM",
+    "EHEV_MODE_SUP": 1,
+    "HEV_BATT_A": 0,
+    "HEV_BATT_A_SUP": 1,
+    "HEV_BATT_V": 346,
+    "HEV_BATT_V_SUP": 1,
+    "HEV_MODE": "CSM",
+    "HEV_MODE_SUP": 0
+   },
+   "response": "7E81008419A0E025680\n7E8210000CCCCCCCCCC"
+  },
+  {
+   "expected_values": {
+    "EHEV_MODE": "CDM",
+    "EHEV_MODE_SUP": 1,
+    "HEV_BATT_A": 0,
+    "HEV_BATT_A_SUP": 1,
+    "HEV_BATT_V": 364,
+    "HEV_BATT_V_SUP": 1,
+    "HEV_MODE": "CSM",
+    "HEV_MODE_SUP": 0
+   },
+   "response": "7E81008419A0E025B00\n7E8210000CCCCCCCCCC"
+  }
+ ],
+ "7E0.019D": [
+  {
+   "expected_values": {
+    "FUEL_RATE_ALT": 0,
+    "VFUEL_RATE": 0
+   },
+   "response": "7E806419D00000000"
+  }
+ ],
+ "7E0.01A6": [
+  {
+   "expected_values": {
+    "ODO": 40031.5
+   },
+   "response": "7E80641A600061BBB"
+  },
+  {
+   "expected_values": {
+    "ODO": 78702.1
+   },
+   "response": "7E80641A6000C024D"
+  },
+  {
+   "expected_values": {
+    "ODO": 86784
+   },
+   "response": "7E80641A6000D3E00"
+  },
+  {
+   "expected_values": {
+    "ODO": 86835.1
+   },
+   "response": "7E80641A6000D3FFF"
+  },
+  {
+   "expected_values": {
+    "ODO": 267860.9
+   },
+   "response": "7E80641A60028DF51"
+  },
+  {
+   "expected_values": {
+    "ODO": 282649.2
+   },
+   "response": "7E80641A6002B20FC"
+  }
+ ],
+ "7E0.7E8.22032B": [
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 0
+   },
+   "response": "7E80462032B00"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 3.5
+   },
+   "response": "7E80462032B07"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 12
+   },
+   "response": "7E80462032B18"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 16
+   },
+   "response": "7E80462032B20"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 22.5
+   },
+   "response": "7E80462032B2D"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 23.5
+   },
+   "response": "7E80462032B2F"
+  },
+  {
+   "expected_values": {
+    "MACHE_ACC_POS": 27
+   },
+   "response": "7E80462032B36"
+  }
+ ],
+ "7E0.7E8.220353": [
+  {
+   "expected_values": {
+    "MACHE_BARO": 13.88581
+   },
+   "response": "7E805620353017F"
+  },
+  {
+   "expected_values": {
+    "MACHE_BARO": 13.92207
+   },
+   "response": "7E8056203530180"
+  }
+ ],
+ "7E0.7E8.22035A": [
+  {
+   "expected_values": {
+    "MACHE_BARO_V": 3.72923
+   },
+   "response": "7E80562035A02FB"
+  },
+  {
+   "expected_values": {
+    "MACHE_BARO_V": 3.73412
+   },
+   "response": "7E80562035A02FC"
+  },
+  {
+   "expected_values": {
+    "MACHE_BARO_V": 3.739
+   },
+   "response": "7E80562035A02FD"
+  },
+  {
+   "expected_values": {
+    "MACHE_BARO_V": 3.74389
+   },
+   "response": "7E80562035A02FE"
+  },
+  {
+   "expected_values": {
+    "MACHE_BARO_V": 3.74878
+   },
+   "response": "7E80562035A02FF"
+  }
+ ],
+ "7E0.7E8.2203BA": [
+  {
+   "expected_values": {
+    "MACHE_AAT_V": 1.92571
+   },
+   "response": "7E8056203BA018A"
+  },
+  {
+   "expected_values": {
+    "MACHE_AAT_V": 2.24829
+   },
+   "response": "7E8056203BA01CC"
+  }
+ ],
+ "7E0.7E8.220580": [
+  {
+   "expected_values": {
+    "MACHE_GRILL_SHUTTER_POSITION": 0
+   },
+   "response": "7E80462058000"
+  },
+  {
+   "expected_values": {
+    "MACHE_GRILL_SHUTTER_POSITION": 20
+   },
+   "response": "7E80462058033"
+  },
+  {
+   "expected_values": {
+    "MACHE_GRILL_SHUTTER_POSITION": 80
+   },
+   "response": "7E804620580CC"
+  },
+  {
+   "expected_values": {
+    "MACHE_GRILL_SHUTTER_POSITION": 86.66667
+   },
+   "response": "7E804620580DD"
+  },
+  {
+   "expected_values": {
+    "MACHE_GRILL_SHUTTER_POSITION": 100
+   },
+   "response": "7E804620580FF"
+  }
+ ],
+ "7E0.7E8.221505": [
+  {
+   "expected_values": {
+    "MACHE_VSS_HD": 0
+   },
+   "response": "7E8056215050000"
+  },
+  {
+   "expected_values": {
+    "MACHE_VSS_HD": 1.99219
+   },
+   "response": "7E80562150500FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_VSS_HD": 128.01562
+   },
+   "response": "7E8056215054002"
+  }
+ ],
+ "7E0.7E8.22DD01": [
+  {
+   "expected_values": {
+    "MACHE_ODO_ECM": 42328
+   },
+   "response": "7E80662DD0100A558"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_ECM": 78702
+   },
+   "response": "7E80662DD0101336E"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_ECM": 82175
+   },
+   "response": "7E80662DD010140FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_ECM": 82176
+   },
+   "response": "7E80662DD01014100"
+  },
+  {
+   "expected_values": {
+    "MACHE_ODO_ECM": 118745
+   },
+   "response": "7E80662DD0101CFD9"
+  }
+ ],
+ "7E0.7E8.22F41F": [
+  {
+   "expected_values": {
+    "MACHE_RUN_TIME": 27
+   },
+   "response": "7E80562F41F001B"
+  },
+  {
+   "expected_values": {
+    "MACHE_RUN_TIME": 256
+   },
+   "response": "7E80562F41F0100"
+  },
+  {
+   "expected_values": {
+    "MACHE_RUN_TIME": 1277
+   },
+   "response": "7E80562F41F04FD"
+  },
+  {
+   "expected_values": {
+    "MACHE_RUN_TIME": 1539
+   },
+   "response": "7E80562F41F0603"
+  }
+ ],
+ "7E2.7EA.22480B": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": 0.42
+   },
+   "response": "7EA0562480B0015\n7EE0562480B0013"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": 2.22
+   },
+   "response": "7EA0562480B006F\n7EE0562480B0070"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": 9.88
+   },
+   "response": "7EA0562480B01EE\n7EE0562480B01EE"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": -112.22
+   },
+   "response": "7EA0562480BEA15\n7EE0562480BE9AF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": -54.62
+   },
+   "response": "7EA0562480BF555\n7EE0562480BF56C"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": -0.42
+   },
+   "response": "7EA0562480BFFEB\n7EE0562480BFFE9"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": 0.48
+   },
+   "response": "7EE0562480B0018\n7EA0562480B0018"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CURRENT": 97.42
+   },
+   "response": "7EE0562480B1308\n7EA0562480B1307"
+  }
+ ],
+ "7E2.7EA.22480D": [
+  {
+   "expected_values": {
+    "MACHE_HVB_V_RAW_CNT": 36800
+   },
+   "response": "7EA0562480D8FC0"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_V_RAW_CNT": 37050
+   },
+   "response": "7EA0562480D90BA"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_V_RAW_CNT": 37250
+   },
+   "response": "7EA0562480D9182"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_V_RAW_CNT": 37300
+   },
+   "response": "7EA0562480D91B4"
+  }
+ ],
+ "7E2.7EA.224842": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CHARGER": 0
+   },
+   "response": "7EA056248420000"
+  }
+ ],
+ "7E2.7EA.224844": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CHARGER_V_REQ": 0
+   },
+   "response": "7EA0462484400"
+  }
+ ],
+ "7E2.7EA.22484A": [
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_V": 325.24
+   },
+   "response": "7EA0562484A7F0C"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_V": 332.79
+   },
+   "response": "7EA0562484A81FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_V": 332.85
+   },
+   "response": "7EA0562484A8205"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_V": 374.55
+   },
+   "response": "7EA0562484A924F"
+  }
+ ],
+ "7E2.7EA.22484D": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CHARGER_STAT": 0
+   },
+   "response": "7EA0462484D00"
+  }
+ ],
+ "7E2.7EA.22484E": [
+  {
+   "expected_values": {
+    "MACHE_CHG_PWR_AVAIL": 0
+   },
+   "response": "7EA0562484E0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PWR_AVAIL": 187.75
+   },
+   "response": "7EA0562484E92AE"
+  }
+ ],
+ "7E2.7EA.22484F": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_CHARGER_STAT_7E2": 0
+   },
+   "response": "7EA0462484F00"
+  }
+ ],
+ "7E2.7EA.224851": [
+  {
+   "expected_values": {
+    "MACHE_EVSE_TYPE": "NONE"
+   },
+   "response": "7EA0462485100"
+  },
+  {
+   "expected_values": {
+    "MACHE_EVSE_TYPE": "HIGH_LEVEL_DC"
+   },
+   "response": "7EA0462485108"
+  }
+ ],
+ "7E2.7EA.22485E": [
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_IN_V": 0
+   },
+   "response": "7EA0562485E0000"
+  }
+ ],
+ "7E2.7EA.22485F": [
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_IN_A": 0
+   },
+   "response": "7EA0462485F00"
+  }
+ ],
+ "7E2.7EA.224860": [
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_IN_FREQ": 30
+   },
+   "response": "7EA0462486000"
+  }
+ ],
+ "7E2.7EA.224861": [
+  {
+   "expected_values": {
+    "MACHE_CHG_PILOT_DUTY": 0
+   },
+   "response": "7EA0462486100"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PILOT_DUTY": 4
+   },
+   "response": "7EA0462486108"
+  }
+ ],
+ "7E2.7EA.224862": [
+  {
+   "expected_values": {
+    "MACHE_CHG_PROX_STATUS": "OFF"
+   },
+   "response": "7EA0462486200"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PROX_STATUS": "DC"
+   },
+   "response": "7EA0462486210"
+  }
+ ],
+ "7E2.7EA.224888": [
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 13
+   },
+   "response": "7EA0462488835"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 20
+   },
+   "response": "7EA046248883C"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 21
+   },
+   "response": "7EA046248883D"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 26
+   },
+   "response": "7EA0462488842"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 27
+   },
+   "response": "7EA0462488843"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 31
+   },
+   "response": "7EA0462488847"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 32
+   },
+   "response": "7EA0462488848"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 34
+   },
+   "response": "7EA046248884A"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 44
+   },
+   "response": "7EA0462488854"
+  },
+  {
+   "expected_values": {
+    "MACHE_AC_CHG_COUPLER_T": 53
+   },
+   "response": "7EA046248885D"
+  }
+ ],
+ "7E2.7EA.224897": [
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 12
+   },
+   "response": "7EA0462489734"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 19
+   },
+   "response": "7EA046248973B"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 20
+   },
+   "response": "7EA046248973C"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 24
+   },
+   "response": "7EA0462489740"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 26
+   },
+   "response": "7EA0462489742"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 28
+   },
+   "response": "7EA0462489744"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 29
+   },
+   "response": "7EA0462489745"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 30
+   },
+   "response": "7EA0462489746"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 58
+   },
+   "response": "7EA0462489762"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T1": 69
+   },
+   "response": "7EA046248976D"
+  }
+ ],
+ "7E2.7EA.22489E": [
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_STATUS": "NOT_READY"
+   },
+   "response": "7EA0462489E00"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_STATUS": "CHARGING"
+   },
+   "response": "7EA0462489E05"
+  }
+ ],
+ "7E2.7EA.2248A0": [
+  {
+   "expected_values": {
+    "MACHE_CHG_PROX_V": 1.48
+   },
+   "response": "7EA046248A04A"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PROX_V": 4.42
+   },
+   "response": "7EA046248A0DD"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PROX_V": 4.44
+   },
+   "response": "7EA046248A0DE"
+  }
+ ],
+ "7E2.7EA.2248A4": [
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 12
+   },
+   "response": "7EA046248A434"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 19
+   },
+   "response": "7EA046248A43B"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 20
+   },
+   "response": "7EA046248A43C"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 24
+   },
+   "response": "7EA046248A440"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 26
+   },
+   "response": "7EA046248A442"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 29
+   },
+   "response": "7EA046248A445"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 30
+   },
+   "response": "7EA046248A446"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 57
+   },
+   "response": "7EA046248A461"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_COUPLER_T3": 67
+   },
+   "response": "7EA046248A46B"
+  }
+ ],
+ "7E2.7EA.2248A5": [
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_REDUCT_T": 100
+   },
+   "response": "7EA046248A564"
+  }
+ ],
+ "7E2.7EA.2248B6": [
+  {
+   "expected_values": {
+    "MACHE_CHG_PILOT_V": 0
+   },
+   "response": "7EA046248B600"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_PILOT_V": 5.3
+   },
+   "response": "7EA046248B635"
+  }
+ ],
+ "7E2.7EA.2248B7": [
+  {
+   "expected_values": {
+    "MACHE_EVSE_DIGITAL_MODE": "NONE"
+   },
+   "response": "7EA046248B700"
+  },
+  {
+   "expected_values": {
+    "MACHE_EVSE_DIGITAL_MODE": "DC_E_MINUS"
+   },
+   "response": "7EA046248B701"
+  },
+  {
+   "expected_values": {
+    "MACHE_EVSE_DIGITAL_MODE": "OFF"
+   },
+   "response": "7EA046248B708"
+  }
+ ],
+ "7E2.7EA.2248BC": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MAX_CHG_A": 500
+   },
+   "response": "7EA056248BC2710"
+  }
+ ],
+ "7E2.7EA.2248C4": [
+  {
+   "expected_values": {
+    "MACHE_CHG_MAX_PWR": 260
+   },
+   "response": "7EA056248C41450"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_MAX_PWR": 500
+   },
+   "response": "7EA056248C4FFFF"
+  }
+ ],
+ "7E2.7EA.22D00C": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_DC_CHARGER_T": 105.8
+   },
+   "response": "7EA0462D00C51"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_DC_CHARGER_T": 107.6
+   },
+   "response": "7EA0462D00C52"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_DC_CHARGER_T": 109.4
+   },
+   "response": "7EA0462D00C53"
+  }
+ ],
+ "7E2.7EA.22D117": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_AC_CHARGER_T": 102.2
+   },
+   "response": "7EA0462D1174F"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_AC_CHARGER_T": 104
+   },
+   "response": "7EA0462D11750"
+  },
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_AC_CHARGER_T": 105.8
+   },
+   "response": "7EA0462D11751"
+  }
+ ],
+ "7E2.7EA.22DD04": [
+  {
+   "expected_values": {
+    "MACHE_IAT": 0
+   },
+   "response": "7EA0462DD0428"
+  },
+  {
+   "expected_values": {
+    "MACHE_IAT": 48
+   },
+   "response": "7EA0462DD0458"
+  }
+ ],
+ "7E2.7EA.22DD05": [
+  {
+   "expected_values": {
+    "MACHE_AAT": 10
+   },
+   "response": "7EA0462DD0532"
+  },
+  {
+   "expected_values": {
+    "MACHE_AAT": 47
+   },
+   "response": "7EA0462DD0557"
+  }
+ ],
+ "7E4.7EC.220117": [
+  {
+   "expected_values": {
+    "MACHE_CLT_PMP_B_CTRL_SPD_CMD": 60
+   },
+   "response": "7EC046201173C"
+  }
+ ],
+ "7E4.7EC.22011A": [
+  {
+   "expected_values": {
+    "MACHE_CLT_PMP_CTRL_SPD_CMD": 100
+   },
+   "response": "7EC0462011A64"
+  }
+ ],
+ "7E4.7EC.2205A1": [
+  {
+   "expected_values": {
+    "MACHE_TARGET_SOC": 100
+   },
+   "response": "7EC046205A164"
+  }
+ ],
+ "7E4.7EC.224800": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_T": 11
+   },
+   "response": "7EC046248003D"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_T": 41
+   },
+   "response": "7EC046248005B"
+  }
+ ],
+ "7E4.7EC.224801": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC": 6.394
+   },
+   "response": "7EC056248010C7D"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC": 8.19
+   },
+   "response": "7EC056248010FFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC": 12.8
+   },
+   "response": "7EC056248011900"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC": 83.036
+   },
+   "response": "7EC05624801A22E"
+  }
+ ],
+ "7E4.7EC.224803": [
+  {
+   "expected_values": {
+    "MACHE_HV_POS_LEAK_V": 2.501
+   },
+   "response": "7EC0562480309C5"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_POS_LEAK_V": 2.818
+   },
+   "response": "7EC056248030B02"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_POS_LEAK_V": 3.07
+   },
+   "response": "7EC056248030BFE"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_POS_LEAK_V": 3.332
+   },
+   "response": "7EC056248030D04"
+  }
+ ],
+ "7E4.7EC.224804": [
+  {
+   "expected_values": {
+    "MACHE_HV_NEG_LEAK_V": 1.641
+   },
+   "response": "7EC056248040669"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_NEG_LEAK_V": 2.021
+   },
+   "response": "7EC0562480407E5"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_NEG_LEAK_V": 2.048
+   },
+   "response": "7EC056248040800"
+  },
+  {
+   "expected_values": {
+    "MACHE_HV_NEG_LEAK_V": 2.499
+   },
+   "response": "7EC0562480409C3"
+  }
+ ],
+ "7E4.7EC.224805": [
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_POS": 326.12
+   },
+   "response": "7EC056248057F64"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_POS": 366.07
+   },
+   "response": "7EC056248058EFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_POS": 366.15
+   },
+   "response": "7EC056248058F07"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_POS": 378.68
+   },
+   "response": "7EC0562480593EC"
+  }
+ ],
+ "7E4.7EC.224806": [
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 8.1
+   },
+   "response": "7EC056248060051"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 8.2
+   },
+   "response": "7EC056248060052"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 8.3
+   },
+   "response": "7EC056248060053"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 8.4
+   },
+   "response": "7EC056248060054"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 8.5
+   },
+   "response": "7EC056248060055"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 9.1
+   },
+   "response": "7EC05624806005B"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 9.2
+   },
+   "response": "7EC05624806005C"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 9.3
+   },
+   "response": "7EC05624806005D"
+  },
+  {
+   "expected_values": {
+    "MACHE_CONTACTOR_V_NEG": 9.4
+   },
+   "response": "7EC05624806005E"
+  }
+ ],
+ "7E4.7EC.224808": [
+  {
+   "expected_values": {
+    "MACHE_T_RANGE": 2,
+    "MACHE_T_RANGE_AVG": 12,
+    "MACHE_T_RANGE_MAX": 13,
+    "MACHE_T_RANGE_MIN": 11
+   },
+   "response": "7EC076248083F3D343E"
+  },
+  {
+   "expected_values": {
+    "MACHE_T_RANGE": 1,
+    "MACHE_T_RANGE_AVG": 20,
+    "MACHE_T_RANGE_MAX": 21,
+    "MACHE_T_RANGE_MIN": 20
+   },
+   "response": "7EC0762480847463346"
+  },
+  {
+   "expected_values": {
+    "MACHE_T_RANGE": 4,
+    "MACHE_T_RANGE_AVG": 33,
+    "MACHE_T_RANGE_MAX": 36,
+    "MACHE_T_RANGE_MIN": 32
+   },
+   "response": "7EC0762480856523653"
+  },
+  {
+   "expected_values": {
+    "MACHE_T_RANGE": 4,
+    "MACHE_T_RANGE_AVG": 38,
+    "MACHE_T_RANGE_MAX": 41,
+    "MACHE_T_RANGE_MIN": 36
+   },
+   "response": "7EC076248085B563658"
+  }
+ ],
+ "7E4.7EC.22480A": [
+  {
+   "expected_values": {
+    "MACHE_HVB_CURRENT_LOW": 1.8
+   },
+   "response": "7EC0562480A005A"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_CURRENT_LOW": 55.58
+   },
+   "response": "7EC0562480A0ADB"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_CURRENT_LOW": -112.36
+   },
+   "response": "7EC0562480AEA0E"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_CURRENT_LOW": -23.34
+   },
+   "response": "7EC0562480AFB71"
+  }
+ ],
+ "7E4.7EC.22480D": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_V": 299.07
+   },
+   "response": "7EC0562480D74D3"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_V": 325.11
+   },
+   "response": "7EC0562480D7EFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_V": 330.24
+   },
+   "response": "7EC0562480D8100"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_V": 389.4
+   },
+   "response": "7EC0562480D981C"
+  }
+ ],
+ "7E4.7EC.224810": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 35031.6
+   },
+   "response": "7EC056248102603"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 37515.6
+   },
+   "response": "7EC0562481028B5"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 37562.4
+   },
+   "response": "7EC0562481028C2"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 40780.8
+   },
+   "response": "7EC056248102C40"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 40802.4
+   },
+   "response": "7EC056248102C46"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 40849.2
+   },
+   "response": "7EC056248102C53"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 41040
+   },
+   "response": "7EC056248102C88"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 41227.2
+   },
+   "response": "7EC056248102CBC"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 41346
+   },
+   "response": "7EC056248102CDD"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AGE": 48348
+   },
+   "response": "7EC056248103476"
+  }
+ ],
+ "7E4.7EC.224811": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_LEAKAGE_RES_BUS_POSITIVE": 65535
+   },
+   "response": "7EC05624811FFFF"
+  }
+ ],
+ "7E4.7EC.224812": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_LEAKAGE_RES": 65535
+   },
+   "response": "7EC05624812FFFF"
+  }
+ ],
+ "7E4.7EC.224813": [
+  {
+   "expected_values": {
+    "MACHE_HIGH_V_LEAKAGE_RES_BUS": 65535
+   },
+   "response": "7EC05624813FFFF"
+  }
+ ],
+ "7E4.7EC.22483E": [
+  {
+   "expected_values": {
+    "MACHE_HVB_SOC_VARIATION": 0.407
+   },
+   "response": "7EC0562483E0197"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_SOC_VARIATION": 0.408
+   },
+   "response": "7EC0562483E0198"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVB_SOC_VARIATION": 0.409
+   },
+   "response": "7EC0562483E0199"
+  }
+ ],
+ "7E4.7EC.22483F": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MOD_V": 0.004
+   },
+   "response": "7EC0562483F0004"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MOD_V": 0.031
+   },
+   "response": "7EC0562483F001F"
+  }
+ ],
+ "7E4.7EC.224840": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MIN_MOD_V": 3.469
+   },
+   "response": "7EC056248400D8D"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MIN_MOD_V": 3.576
+   },
+   "response": "7EC056248400DF8"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MIN_MOD_V": 3.591
+   },
+   "response": "7EC056248400E07"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_MIN_MOD_V": 3.873
+   },
+   "response": "7EC056248400F21"
+  }
+ ],
+ "7E4.7EC.224841": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AVG_MOD_V": 3.476
+   },
+   "response": "7EC056248410D94"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AVG_MOD_V": 3.583
+   },
+   "response": "7EC056248410DFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AVG_MOD_V": 3.595
+   },
+   "response": "7EC056248410E0B"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_AVG_MOD_V": 3.877
+   },
+   "response": "7EC056248410F25"
+  }
+ ],
+ "7E4.7EC.224842": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CCR": 0
+   },
+   "response": "7EC056248420000"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CCR": 211.5
+   },
+   "response": "7EC05624842529E"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CCR": 211.54
+   },
+   "response": "7EC0562484252A2"
+  }
+ ],
+ "7E4.7EC.224844": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CVR": 0
+   },
+   "response": "7EC0462484400"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CVR": 394
+   },
+   "response": "7EC04624844C5"
+  }
+ ],
+ "7E4.7EC.224845": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC_DISP": 8.5
+   },
+   "response": "7EC0462484511"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOC_DISP": 100
+   },
+   "response": "7EC04624845C8"
+  }
+ ],
+ "7E4.7EC.224846": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_COOLANT_INLET_T": 12
+   },
+   "response": "7EC046248463E"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_COOLANT_INLET_T": 33
+   },
+   "response": "7EC0462484653"
+  }
+ ],
+ "7E4.7EC.224848": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_KWH": 0
+   },
+   "response": "7EC056248480000"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_KWH": 12.286
+   },
+   "response": "7EC0562484817FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_KWH": 83.466
+   },
+   "response": "7EC05624848A305"
+  }
+ ],
+ "7E4.7EC.22484A": [
+  {
+   "expected_values": {
+    "MACHE_CHARGER_OUTPUT_V": 0
+   },
+   "response": "7EC0562484A0000"
+  }
+ ],
+ "7E4.7EC.22484D": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_STATUS": "NOT_READY"
+   },
+   "response": "7EC0462484D00"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_STATUS": "CHARGING"
+   },
+   "response": "7EC0462484D03"
+  }
+ ],
+ "7E4.7EC.22484E": [
+  {
+   "expected_values": {
+    "MACHE_CHARGER_INPUT_POWER": 0
+   },
+   "response": "7EC0562484E0000"
+  }
+ ],
+ "7E4.7EC.22484F": [
+  {
+   "expected_values": {
+    "MACHE_CHRG_STATE": "NOT_READY"
+   },
+   "response": "7EC0462484F00"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHRG_STATE": "READY"
+   },
+   "response": "7EC0462484F01"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHRG_STATE": "CHARGING"
+   },
+   "response": "7EC0462484F05"
+  }
+ ],
+ "7E4.7EC.224850": [
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_A": 0
+   },
+   "response": "7EC056248500000"
+  },
+  {
+   "expected_values": {
+    "MACHE_CHG_OUT_A": 212.7
+   },
+   "response": "7EC056248505316"
+  }
+ ],
+ "7E4.7EC.224851": [
+  {
+   "expected_values": {
+    "MACHE_EV_SUP_EQUIPMENT": 0
+   },
+   "response": "7EC0462485100"
+  }
+ ],
+ "7E4.7EC.22485C": [
+  {
+   "expected_values": {
+    "MACHE_BAT_CAP": 248.7
+   },
+   "response": "7EC0562485C09B7"
+  }
+ ],
+ "7E4.7EC.22485D": [
+  {
+   "expected_values": {
+    "MACHE_BAT_PACK_LIFETIME": 34380
+   },
+   "response": "7EC0562485D0D6E"
+  },
+  {
+   "expected_values": {
+    "MACHE_BAT_PACK_LIFETIME": 34390
+   },
+   "response": "7EC0562485D0D6F"
+  }
+ ],
+ "7E4.7EC.224878": [
+  {
+   "expected_values": {
+    "MACHE_CHG_INHIBIT_REQ": 0
+   },
+   "response": "7EC0462487800"
+  }
+ ],
+ "7E4.7EC.22489E": [
+  {
+   "expected_values": {
+    "MACHE_DC_CHARGER_STAT": 0
+   },
+   "response": "7EC0462489E00"
+  }
+ ],
+ "7E4.7EC.2248AF": [
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_SYSTEM_V": 0.12
+   },
+   "response": "7EC056248AF000C"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_SYSTEM_V": 0.24
+   },
+   "response": "7EC056248AF0018"
+  },
+  {
+   "expected_values": {
+    "MACHE_DC_CHG_SYSTEM_V": 0.36
+   },
+   "response": "7EC056248AF0024"
+  }
+ ],
+ "7E4.7EC.2248F9": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_A": 0
+   },
+   "response": "7EC056248F90000"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_A": 25.5
+   },
+   "response": "7EC056248F900FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_A": -25.6
+   },
+   "response": "7EC056248F9FF00"
+  }
+ ],
+ "7E4.7EC.2248FB": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_PWR_LIM": 113.5
+   },
+   "response": "7EC056248FB046F"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_PWR_LIM": 130.5
+   },
+   "response": "7EC056248FB0519"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_PWR_LIM": 153.5
+   },
+   "response": "7EC056248FB05FF"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_CHG_PWR_LIM": 160.3
+   },
+   "response": "7EC056248FB0643"
+  }
+ ],
+ "7E4.7EC.22490C": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 89.5
+   },
+   "response": "7EC0462490CB3"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 90
+   },
+   "response": "7EC0462490CB4"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 90.5
+   },
+   "response": "7EC0462490CB5"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 91
+   },
+   "response": "7EC0462490CB6"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 91.5
+   },
+   "response": "7EC0462490CB7"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 92
+   },
+   "response": "7EC0462490CB8"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 93
+   },
+   "response": "7EC0462490CBA"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_SOH": 94
+   },
+   "response": "7EC0462490CBC"
+  }
+ ],
+ "7E4.7EC.22F45B": [
+  {
+   "expected_values": {
+    "MACHE_HYBRID_BAT_PACK": 77.64706
+   },
+   "response": "7EC0462F45BC6"
+  },
+  {
+   "expected_values": {
+    "MACHE_HYBRID_BAT_PACK": 78.03922
+   },
+   "response": "7EC0462F45BC7"
+  },
+  {
+   "expected_values": {
+    "MACHE_HYBRID_BAT_PACK": 80
+   },
+   "response": "7EC0462F45BCC"
+  },
+  {
+   "expected_values": {
+    "MACHE_HYBRID_BAT_PACK": 80.39216
+   },
+   "response": "7EC0462F45BCD"
+  }
+ ],
+ "7E6.7EE.221E12": [
+  {
+   "expected_values": {
+    "MACHE_GEAR_CMD": "DRIVE"
+   },
+   "response": "7EE04621E1228"
+  },
+  {
+   "expected_values": {
+    "MACHE_GEAR_CMD": "REVERSE"
+   },
+   "response": "7EE04621E123C"
+  },
+  {
+   "expected_values": {
+    "MACHE_GEAR_CMD": "PARK"
+   },
+   "response": "7EE04621E1246"
+  }
+ ],
+ "7E6.7EE.221E1C": [
+  {
+   "expected_values": {
+    "MACHE_TT": 14.0625
+   },
+   "response": "7EE05621E1C00E1"
+  },
+  {
+   "expected_values": {
+    "MACHE_TT": 31.8125
+   },
+   "response": "7EE05621E1C01FD"
+  },
+  {
+   "expected_values": {
+    "MACHE_TT": 32.125
+   },
+   "response": "7EE05621E1C0202"
+  }
+ ],
+ "7E6.7EE.221E2C": [
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_RPM": 0
+   },
+   "response": "7EE05621E2C0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_RPM": 4076
+   },
+   "response": "7EE05621E2C0FEC"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_RPM": -235
+   },
+   "response": "7EE05621E2CFF15"
+  }
+ ],
+ "7E6.7EE.22481C": [
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_TQ": 0
+   },
+   "response": "7EE0562481C0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_TQ": -12.5
+   },
+   "response": "7EE0562481CFF83"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_TQ": -0.1
+   },
+   "response": "7EE0562481CFFFF"
+  }
+ ],
+ "7E6.7EE.22481D": [
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_V": 312.7
+   },
+   "response": "7EE0562481D0C37"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_V": 332.7
+   },
+   "response": "7EE0562481D0CFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_V": 332.8
+   },
+   "response": "7EE0562481D0D00"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_V": 363
+   },
+   "response": "7EE0562481D0E2E"
+  }
+ ],
+ "7E6.7EE.22481F": [
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_COIL_T": 17
+   },
+   "response": "7EE0562481F0011"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_COIL_T": 46
+   },
+   "response": "7EE0562481F002E"
+  }
+ ],
+ "7E6.7EE.224820": [
+  {
+   "expected_values": {
+    "MACHE_GEN_COIL_T_7E6": 204
+   },
+   "response": "7EE0562482000CC"
+  }
+ ],
+ "7E6.7EE.224824": [
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_T": 23
+   },
+   "response": "7EE056248240017"
+  },
+  {
+   "expected_values": {
+    "MACHE_PRI_MOTOR_INV_T": 54
+   },
+   "response": "7EE056248240036"
+  }
+ ],
+ "7E6.7EE.2248DE": [
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_PWR": 0
+   },
+   "response": "7EE056248DE0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_PWR": 0.815
+   },
+   "response": "7EE056248DE032F"
+  },
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_PWR": 0.99
+   },
+   "response": "7EE056248DE03DE"
+  },
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_PWR": 1.086
+   },
+   "response": "7EE056248DE043E"
+  },
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_PWR": 1.901
+   },
+   "response": "7EE056248DE076D"
+  }
+ ],
+ "7E6.7EE.2248DF": [
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_OP_MODE": "OFF"
+   },
+   "response": "7EE046248DF00"
+  },
+  {
+   "expected_values": {
+    "MACHE_COOLANT_HTR_OP_MODE": "ON"
+   },
+   "response": "7EE046248DF01"
+  }
+ ],
+ "7E6.7EE.2248E0": [
+  {
+   "expected_values": {
+    "MACHE_HVBAT_THERMAL_OP_MODE": "OFF"
+   },
+   "response": "7EE046248E000"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_THERMAL_OP_MODE": "EQUALIZE"
+   },
+   "response": "7EE046248E001"
+  },
+  {
+   "expected_values": {
+    "MACHE_HVBAT_THERMAL_OP_MODE": "COOLANT_MODERATE"
+   },
+   "response": "7EE046248E004"
+  }
+ ],
+ "7E6.7EE.22DD05": [
+  {
+   "expected_values": {
+    "MACHE_OUTSIDE_T": 95
+   },
+   "response": "7EE0462DD054B"
+  },
+  {
+   "expected_values": {
+    "MACHE_OUTSIDE_T": 96.8
+   },
+   "response": "7EE0462DD054C"
+  }
+ ],
+ "7E7.7EF.224819": [
+  {
+   "expected_values": {
+    "MACHE_SECONDARY_MOTOR_TQ_CMD": 0
+   },
+   "response": "7EF056248190000"
+  },
+  {
+   "expected_values": {
+    "MACHE_SECONDARY_MOTOR_TQ_CMD": 13.4
+   },
+   "response": "7EF056248190086"
+  },
+  {
+   "expected_values": {
+    "MACHE_SECONDARY_MOTOR_TQ_CMD": 79.3
+   },
+   "response": "7EF056248190319"
+  }
+ ],
+ "7E7.7EF.22481A": [
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_TQ": 0
+   },
+   "response": "7EF0562481A0000"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_TQ": -25.2
+   },
+   "response": "7EF0562481AFF04"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_TQ": -0.1
+   },
+   "response": "7EF0562481AFFFF"
+  }
+ ],
+ "7E7.7EF.22481E": [
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_T": 22
+   },
+   "response": "7EF0562481E0016"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_T": 50
+   },
+   "response": "7EF0562481E0032"
+  }
+ ],
+ "7E7.7EF.224820": [
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_COIL_T": 19
+   },
+   "response": "7EF056248200013"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_COIL_T": 55
+   },
+   "response": "7EF056248200037"
+  }
+ ],
+ "7E7.7EF.224821": [
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_RPM": 0
+   },
+   "response": "7EF056248210000"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_RPM": 7417
+   },
+   "response": "7EF056248211CF9"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_RPM": 8835
+   },
+   "response": "7EF056248212283"
+  }
+ ],
+ "7E7.7EF.224823": [
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_V": 318.8
+   },
+   "response": "7EF056248230C74"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_V": 332.7
+   },
+   "response": "7EF056248230CFF"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_V": 332.8
+   },
+   "response": "7EF056248230D00"
+  },
+  {
+   "expected_values": {
+    "MACHE_SEC_MOTOR_INV_V": 364.5
+   },
+   "response": "7EF056248230E3D"
+  }
+ ]
+}

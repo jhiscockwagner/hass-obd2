@@ -1,0 +1,30 @@
+[project]
+name = "hass-obd2"
+version = "0.1.0"
+description = "Home Assistant integration that reads vehicle OBD2 data through a custom ESPHome CAN board, using OBDb signal definitions."
+requires-python = ">=3.14.2"
+license = "Apache-2.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+norecursedirs = [".git", ".venv"]
+addopts = "-p no:respx -p syrupy --strict-markers"
+markers = [
+  "hostfirmware: compiles and runs the C++ ISO-TP core on the host (needs g++)",
+  "esphome_config: validates generated YAML with the esphome CLI (needs ESPHOME_BIN)",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+extend-exclude = [".venv", "tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PT", "C4"]
+ignore = ["E501", "RUF012", "SIM117"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components", "tests"]
+force-sort-within-sections = true

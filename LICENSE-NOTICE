@@ -1,0 +1,17 @@
+hass OBD2 integration code: Apache License 2.0 (see pyproject.toml).
+
+OBDb data
+---------
+This project downloads vehicle signal definitions from the OBDb project
+(https://github.com/OBDb) at run time. It does not bundle or redistribute them,
+except for small excerpts in tests/fixtures/obdb used as test fixtures.
+
+OBDb data is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+OBDb asks that anyone shipping a product with its data contacts the maintainers
+first: support@clutch.engineering. See docs/ATTRIBUTION.md.
+
+NHTSA vPIC
+----------
+VIN decoding uses the public NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/).

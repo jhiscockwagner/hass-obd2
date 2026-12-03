@@ -1,0 +1,338 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a vehicle",
+        "description": "Connect the ESPHome OBD2 board.",
+        "menu_options": {
+          "esphome_entry": "Use an ESPHome device already in Home Assistant",
+          "manual": "Enter the device address"
+        }
+      },
+      "esphome_entry": {
+        "title": "ESPHome device",
+        "description": "The host and encryption key are copied from the ESPHome integration.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "ESPHome device",
+        "description": "Enter the connection details of the board. Leave the encryption key empty to generate one, which you then put in the firmware.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "device_name": "ESPHome node name",
+          "noise_psk": "API encryption key"
+        }
+      },
+      "vin_method": {
+        "title": "Identify the vehicle",
+        "description": "How should the vehicle be identified? The VIN is stored only in this config entry.",
+        "menu_options": {
+          "vin_hardware_intro": "Read the VIN from the vehicle (needs a one-time probe firmware)",
+          "vin_manual": "Type the VIN",
+          "vehicle_manual": "No VIN: enter make, model and year"
+        }
+      },
+      "vin_hardware_intro": {
+        "title": "VIN probe firmware",
+        "description": "A stock device cannot read the VIN. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}`. Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue. The firmware reads Mode 09 PID 02 once and this integration clears the one-shot flag afterwards."
+      },
+      "vin_hardware_read": {
+        "title": "Read the VIN",
+        "description": "Submit to connect to the device and wait for the VIN."
+      },
+      "vin_manual": {
+        "title": "VIN",
+        "description": "Enter the 17 character VIN. It is sent to the NHTSA vPIC decoder once and cached.",
+        "data": {
+          "vin": "VIN"
+        }
+      },
+      "vin_failed": {
+        "title": "VIN could not be decoded",
+        "description": "NHTSA result: **{reason}**. Retry the VIN or enter the vehicle yourself.",
+        "menu_options": {
+          "vin_manual": "Enter the VIN again",
+          "vehicle_manual": "Enter make, model and year"
+        }
+      },
+      "vehicle_manual": {
+        "title": "Vehicle",
+        "description": "Enter the make, model and model year exactly as the vehicle is sold. Nothing is verified without a VIN.",
+        "data": {
+          "make": "Make",
+          "model": "Model",
+          "year": "Model year"
+        }
+      },
+      "vehicle_confirm": {
+        "title": "Confirm the vehicle",
+        "description": "NHTSA decoded **{year} {make} {model}**.\n\n- Type: {type}\n- Body: {body}\n- Trim/series: {trim}\n- Engine: {engine}\n- Fuel: {fuel}\n\n{checksum}\n{warnings}\n\nCorrect the fields if this is wrong.",
+        "data": {
+          "make": "Make",
+          "model": "Model",
+          "year": "Model year"
+        }
+      },
+      "repo": {
+        "title": "OBDb repository",
+        "description": "Vehicle: **{year} {make} {model}**. Proposed repository: **{proposal}** ({found} candidates). Check it before continuing; nothing is chosen silently.",
+        "data": {
+          "repo": "Repository"
+        }
+      },
+      "repo_search": {
+        "title": "Search OBDb",
+        "description": "Search repository names, for example `civic` or `mach e`.",
+        "data": {
+          "query": "Search"
+        }
+      },
+      "repo_search_pick": {
+        "title": "Search results",
+        "data": {
+          "repo": "Repository"
+        }
+      },
+      "firmware": {
+        "title": "ESPHome firmware",
+        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`:\n\n- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
+        "data": {
+          "yaml": "ESPHome YAML"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "menu_options": {
+          "reconfigure_device": "Device address and key",
+          "reconfigure_vehicle": "Vehicle and signals"
+        }
+      },
+      "reconfigure_device": {
+        "title": "Device",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "noise_psk": "API encryption key"
+        }
+      },
+      "reconfigure_vehicle": {
+        "title": "Vehicle",
+        "description": "The stored VIN is kept; change make, model or year, then pick the repository and signals again.",
+        "data": {
+          "make": "Make",
+          "model": "Model",
+          "year": "Model year"
+        }
+      },
+      "signals_menu": {
+        "title": "Choose vehicle signals",
+        "description": "**{selected}** of **{available}** signals from OBDb repository **{repo}** are selected. Pick a category or search, then choose **Done**. Signals marked hidden by OBDb are only shown when enabled under Advanced.",
+        "menu_options": {
+          "signals_category": "Choose by category",
+          "signals_search": "Search signals",
+          "signals_suggested": "Add suggested metrics",
+          "signals_all": "Select all shown",
+          "signals_clear": "Clear selection",
+          "signals_advanced": "Advanced: show or hide hidden signals",
+          "signals_done": "Done"
+        }
+      },
+      "signals_menu_empty": {
+        "title": "Choose vehicle signals",
+        "description": "Select at least one signal before choosing **Done**. Currently **{selected}** of **{available}** from **{repo}** are selected.",
+        "menu_options": {
+          "signals_category": "Choose by category",
+          "signals_search": "Search signals",
+          "signals_suggested": "Add suggested metrics",
+          "signals_all": "Select all shown",
+          "signals_clear": "Clear selection",
+          "signals_advanced": "Advanced: show or hide hidden signals",
+          "signals_done": "Done"
+        }
+      },
+      "signals_category": {
+        "title": "Category",
+        "description": "Pick a category. The numbers show selected and available signals.",
+        "data": {
+          "category": "Category"
+        }
+      },
+      "signals_search": {
+        "title": "Search signals",
+        "description": "Search names, IDs, paths and descriptions. All words must match.",
+        "data": {
+          "query": "Search"
+        }
+      },
+      "signals_pick": {
+        "title": "Signals: {title}",
+        "description": "{count} signals. Each shows its unit, the ECU (or request header) it is read from and its suggested metric. Entries marked hidden are rarely useful.",
+        "data": {
+          "signals": "Signals"
+        }
+      },
+      "signals_advanced": {
+        "title": "Advanced",
+        "description": "OBDb marks some signals as hidden because they are debug or low-level values.",
+        "data": {
+          "show_hidden": "Show hidden signals"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the device",
+      "invalid_auth": "The encryption key does not match the device",
+      "encryption_required": "The device requires an API encryption key",
+      "wrong_device": "That address belongs to a different device",
+      "invalid_vin": "A VIN has 17 characters and no I, O or Q",
+      "vin_not_available": "No VIN received. Check the probe firmware is running and the ignition is on",
+      "vehicle_incomplete": "Make and model are required",
+      "no_results": "Nothing matched",
+      "rate_limited": "GitHub rate limit reached. Try again later or add a GitHub token in the options",
+      "github_unavailable": "OBDb could not be reached",
+      "no_signals": "That repository has no signal definitions for this model year"
+    },
+    "abort": {
+      "already_configured": "This device is already configured",
+      "reconfigure_successful": "Reconfiguration complete",
+      "rate_limited": "GitHub rate limit reached. Try again later",
+      "github_unavailable": "OBDb could not be reached"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "hass OBD2 options",
+        "menu_options": {
+          "signals_menu": "Change selected signals",
+          "settings": "Bus and GitHub settings",
+          "firmware": "Regenerate firmware"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Changing the bit rate or the bus activity setting needs the firmware to be regenerated and installed again.",
+        "data": {
+          "bit_rate": "CAN bit rate (bit/s)",
+          "require_bus_activity": "Only poll while the bus is active",
+          "github_token": "GitHub token (optional, raises the API rate limit)"
+        }
+      },
+      "firmware": {
+        "title": "ESPHome firmware",
+        "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`:\n\n- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
+        "data": {
+          "yaml": "ESPHome YAML"
+        }
+      },
+      "signals_menu": {
+        "title": "Choose vehicle signals",
+        "description": "**{selected}** of **{available}** signals from OBDb repository **{repo}** are selected. Pick a category or search, then choose **Done**. Signals marked hidden by OBDb are only shown when enabled under Advanced.",
+        "menu_options": {
+          "signals_category": "Choose by category",
+          "signals_search": "Search signals",
+          "signals_suggested": "Add suggested metrics",
+          "signals_all": "Select all shown",
+          "signals_clear": "Clear selection",
+          "signals_advanced": "Advanced: show or hide hidden signals",
+          "signals_done": "Done"
+        }
+      },
+      "signals_menu_empty": {
+        "title": "Choose vehicle signals",
+        "description": "Select at least one signal before choosing **Done**. Currently **{selected}** of **{available}** from **{repo}** are selected.",
+        "menu_options": {
+          "signals_category": "Choose by category",
+          "signals_search": "Search signals",
+          "signals_suggested": "Add suggested metrics",
+          "signals_all": "Select all shown",
+          "signals_clear": "Clear selection",
+          "signals_advanced": "Advanced: show or hide hidden signals",
+          "signals_done": "Done"
+        }
+      },
+      "signals_category": {
+        "title": "Category",
+        "description": "Pick a category. The numbers show selected and available signals.",
+        "data": {
+          "category": "Category"
+        }
+      },
+      "signals_search": {
+        "title": "Search signals",
+        "description": "Search names, IDs, paths and descriptions. All words must match.",
+        "data": {
+          "query": "Search"
+        }
+      },
+      "signals_pick": {
+        "title": "Signals: {title}",
+        "description": "{count} signals. Each shows its unit, the ECU (or request header) it is read from and its suggested metric. Entries marked hidden are rarely useful.",
+        "data": {
+          "signals": "Signals"
+        }
+      },
+      "signals_advanced": {
+        "title": "Advanced",
+        "description": "OBDb marks some signals as hidden because they are debug or low-level values.",
+        "data": {
+          "show_hidden": "Show hidden signals"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the device",
+      "invalid_auth": "The encryption key does not match the device",
+      "encryption_required": "The device requires an API encryption key",
+      "wrong_device": "That address belongs to a different device",
+      "invalid_vin": "A VIN has 17 characters and no I, O or Q",
+      "vin_not_available": "No VIN received. Check the probe firmware is running and the ignition is on",
+      "vehicle_incomplete": "Make and model are required",
+      "no_results": "Nothing matched",
+      "rate_limited": "GitHub rate limit reached. Try again later or add a GitHub token in the options",
+      "github_unavailable": "OBDb could not be reached",
+      "no_signals": "That repository has no signal definitions for this model year"
+    },
+    "abort": {
+      "rate_limited": "GitHub rate limit reached. Try again later",
+      "signal_set_unavailable": "The OBDb signal set could not be loaded",
+      "firmware_regenerated": "Firmware files were regenerated. Install them from ESPHome."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "supply_voltage": {
+        "name": "Supply voltage"
+      },
+      "last_sample": {
+        "name": "Last sample"
+      },
+      "request_errors": {
+        "name": "Request errors"
+      }
+    },
+    "binary_sensor": {
+      "device_connected": {
+        "name": "Device connected"
+      },
+      "bus_active": {
+        "name": "Vehicle bus active"
+      }
+    }
+  },
+  "exceptions": {
+    "signal_set_unavailable": {
+      "message": "The OBDb signal set for {repo} could not be loaded"
+    }
+  },
+  "services": {
+    "refresh_definitions": {
+      "name": "Refresh signal definitions",
+      "description": "Downloads the OBDb signal sets again and reloads the vehicles."
+    }
+  }
+}
