@@ -19,6 +19,22 @@ from .obdb.catalog import VehicleCatalog
 from .obdb.selection import Item, build_items, categories, search, suggested_ids
 
 MAX_PICK_OPTIONS = 400
+BACK = "go_back"
+
+
+def back_field() -> dict[Any, Any]:
+    """Schema entry for the "Go back" toggle every form offers.
+
+    Home Assistant forms have no back button, so a toggle is the only way to leave
+    a form without filling it in. Fields that would otherwise be required are
+    declared optional and checked by the step, so the toggle can be submitted alone.
+    """
+    return {vol.Optional(BACK, default=False): BooleanSelector()}
+
+
+def wants_back(user_input: dict[str, Any] | None) -> bool:
+    """Return True when the user asked to go back instead of submitting."""
+    return bool(user_input and user_input.get(BACK))
 
 
 class SignalSelectionMixin:
@@ -48,6 +64,10 @@ class SignalSelectionMixin:
         self._pick_title = ""
         self._selection_warning = ""
 
+    async def _async_signals_back(self) -> FlowResult:
+        """Leave the selection for the previous step of the host flow."""
+        raise NotImplementedError
+
     def _visible(self) -> list[Item]:
         return [i for i in self._items if self._show_hidden or not i.hidden]
 
@@ -66,6 +86,7 @@ class SignalSelectionMixin:
                 "signals_clear",
                 "signals_advanced",
                 "signals_done",
+                "signals_back",
             ],
             description_placeholders={
                 "selected": str(len(self._selected)),
@@ -80,12 +101,23 @@ class SignalSelectionMixin:
         """Same menu, shown with a hint after an empty selection was submitted."""
         return await self.async_step_signals_menu(user_input)
 
+    async def async_step_signals_back(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Go back from the selection menu."""
+        return await self._async_signals_back()
+
     async def async_step_signals_category(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Choose a category to edit."""
         groups = categories(self._items, include_hidden=self._show_hidden)
-        if user_input is not None:
+        errors: dict[str, str] = {}
+        if wants_back(user_input):
+            return await self.async_step_signals_menu()
+        if user_input is not None and user_input.get("category") not in groups:
+            errors["base"] = "field_required"
+        elif user_input is not None:
             chosen = user_input["category"]
             self._pick_ids = [i.id for i in groups.get(chosen, [])]
             self._pick_title = chosen
@@ -101,13 +133,15 @@ class SignalSelectionMixin:
             step_id="signals_category",
             data_schema=vol.Schema(
                 {
-                    vol.Required("category"): SelectSelector(
+                    vol.Optional("category"): SelectSelector(
                         SelectSelectorConfig(
                             options=options, mode=SelectSelectorMode.DROPDOWN
                         )
-                    )
+                    ),
+                    **back_field(),
                 }
             ),
+            errors=errors,
         )
 
     async def async_step_signals_search(
@@ -115,7 +149,11 @@ class SignalSelectionMixin:
     ) -> FlowResult:
         """Search signals by name, ID, path or description."""
         errors: dict[str, str] = {}
-        if user_input is not None:
+        if wants_back(user_input):
+            return await self.async_step_signals_menu()
+        if user_input is not None and not (user_input.get("query") or "").strip():
+            errors["base"] = "field_required"
+        elif user_input is not None:
             hits = search(
                 self._items, user_input["query"], include_hidden=self._show_hidden
             )
@@ -126,7 +164,9 @@ class SignalSelectionMixin:
             errors["base"] = "no_results"
         return self.async_show_form(  # type: ignore[attr-defined,no-any-return]
             step_id="signals_search",
-            data_schema=vol.Schema({vol.Required("query"): TextSelector()}),
+            data_schema=vol.Schema(
+                {vol.Optional("query"): TextSelector(), **back_field()}
+            ),
             errors=errors,
         )
 
@@ -136,6 +176,8 @@ class SignalSelectionMixin:
         """Tick the signals of the current category or search result."""
         by_id = {i.id: i for i in self._items}
         pick_ids = [i for i in self._pick_ids if i in by_id]
+        if wants_back(user_input):
+            return await self.async_step_signals_menu()
         if user_input is not None:
             chosen = set(user_input.get("signals", []))
             self._selected = (self._selected - set(pick_ids)) | (chosen & set(pick_ids))
@@ -150,7 +192,8 @@ class SignalSelectionMixin:
                         SelectSelectorConfig(
                             options=options, multiple=True, mode=SelectSelectorMode.LIST
                         )
-                    )
+                    ),
+                    **back_field(),
                 }
             ),
             description_placeholders={
@@ -184,6 +227,8 @@ class SignalSelectionMixin:
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Toggle display of signals OBDb marks as hidden."""
+        if wants_back(user_input):
+            return await self.async_step_signals_menu()
         if user_input is not None:
             self._show_hidden = user_input["show_hidden"]
             return await self.async_step_signals_menu()
@@ -193,7 +238,8 @@ class SignalSelectionMixin:
                 {
                     vol.Required(
                         "show_hidden", default=self._show_hidden
-                    ): BooleanSelector()
+                    ): BooleanSelector(),
+                    **back_field(),
                 }
             ),
         )

@@ -694,3 +694,157 @@ async def test_options_firmware_export_folder_not_allowed(
     )
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"firmware_dir": "firmware_dir_not_allowed"}
+
+
+BACK = {"go_back": True}
+
+
+@pytest.mark.usefixtures("connect", "obdb_http")
+async def test_every_setup_step_can_go_back(hass: HomeAssistant) -> None:
+    """Each form and menu of the setup flow returns to the step before it."""
+    flow_id = await start_manual(hass)
+    flow = hass.config_entries.flow
+
+    # VIN entry -> VIN method
+    result = await menu(hass, flow_id, "vin_manual")
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+
+    # Hardware VIN: read -> intro -> method
+    result = await menu(hass, flow_id, "vin_hardware_intro")
+    result = await flow.async_configure(flow_id, {})
+    assert result["step_id"] == "vin_hardware_read"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_hardware_intro"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+
+    # Manual vehicle -> method
+    result = await menu(hass, flow_id, "vehicle_manual")
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+
+    # VIN failure menu offers Back
+    result = await menu(hass, flow_id, "vin_manual")
+    result = await flow.async_configure(flow_id, {CONF_VIN: "not a vin"})
+    assert result["errors"] == {"base": "invalid_vin"}
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+
+    # Method menu -> device form (no ESPHome entries, so the manual form)
+    result = await menu(hass, flow_id, "user")
+    assert result["step_id"] == "manual"
+    assert "go_back" not in result["data_schema"].schema
+
+    result = await flow.async_configure(flow_id, MANUAL)
+    assert result["step_id"] == "vin_method"
+    result = await menu(hass, flow_id, "vin_manual")
+    result = await flow.async_configure(flow_id, {CONF_VIN: VIN})
+    assert result["step_id"] == "vehicle_confirm"
+    # confirm -> method; going forward again keeps working
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+    result = await menu(hass, flow_id, "vin_manual")
+    result = await flow.async_configure(flow_id, {CONF_VIN: VIN})
+    result = await flow.async_configure(
+        flow_id, {CONF_MAKE: "HYUNDAI", CONF_MODEL: "Elantra", CONF_YEAR: 2022}
+    )
+    assert result["step_id"] == "repo"
+
+    # repo -> vehicle confirm
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vehicle_confirm"
+    result = await flow.async_configure(
+        flow_id, {CONF_MAKE: "HYUNDAI", CONF_MODEL: "Elantra", CONF_YEAR: 2022}
+    )
+
+    # repo search -> repo, search pick -> search
+    result = await flow.async_configure(flow_id, {CONF_REPO: "__search__"})
+    assert result["step_id"] == "repo_search"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "repo"
+    result = await flow.async_configure(flow_id, {CONF_REPO: "__search__"})
+    result = await flow.async_configure(flow_id, {"query": "elantra"})
+    assert result["step_id"] == "repo_search_pick"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "repo_search"
+    result = await flow.async_configure(flow_id, BACK)
+    result = await flow.async_configure(flow_id, {CONF_REPO: "Hyundai-Elantra"})
+    assert result["step_id"] == "signals_menu"
+
+    # signal sub-steps return to the signal menu
+    for option in ("signals_category", "signals_search", "signals_advanced"):
+        result = await menu(hass, flow_id, option)
+        assert result["step_id"] == option
+        result = await flow.async_configure(flow_id, BACK)
+        assert result["step_id"] == "signals_menu"
+    result = await menu(hass, flow_id, "signals_category")
+    result = await flow.async_configure(flow_id, {"category": "Engine"})
+    assert result["step_id"] == "signals_pick"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "signals_menu"
+
+    # firmware -> signal menu, then the signal menu -> repo
+    result = await menu(hass, flow_id, "signals_done")
+    assert result["step_id"] == "firmware"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "signals_menu"
+    result = await menu(hass, flow_id, "signals_back")
+    assert result["step_id"] == "repo"
+
+
+@pytest.mark.usefixtures("connect", "obdb_http")
+async def test_manual_vehicle_back_and_required_fields(hass: HomeAssistant) -> None:
+    flow_id = await start_manual(hass)
+    flow = hass.config_entries.flow
+    await menu(hass, flow_id, "vehicle_manual")
+    result = await flow.async_configure(flow_id, {CONF_YEAR: 2020})
+    assert result["errors"] == {"base": "vehicle_incomplete"}
+    result = await flow.async_configure(
+        flow_id, {CONF_MAKE: "Hyundai", CONF_MODEL: "Elantra", CONF_YEAR: 2022}
+    )
+    assert result["step_id"] == "repo"
+    result = await flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vehicle_manual"
+
+
+async def test_device_form_back_and_required_host(hass: HomeAssistant) -> None:
+    entry = MockConfigEntry(
+        domain="esphome", title="Board", data={CONF_HOST: "192.0.2.50", CONF_PORT: 6053}
+    )
+    entry.add_to_hass(hass)
+    flow = hass.config_entries.flow
+    result = await flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["step_id"] == "user"
+    result = await menu(hass, result["flow_id"], "manual")
+    assert "go_back" in result["data_schema"].schema
+    result = await flow.async_configure(result["flow_id"], {CONF_PORT: 6053})
+    assert result["errors"] == {"base": "field_required"}
+    result = await flow.async_configure(result["flow_id"], BACK)
+    assert result["step_id"] == "user"
+    result = await menu(hass, result["flow_id"], "esphome_entry")
+    result = await flow.async_configure(result["flow_id"], {})
+    assert result["errors"] == {"base": "field_required"}
+    result = await flow.async_configure(result["flow_id"], BACK)
+    assert result["step_id"] == "user"
+
+
+@pytest.mark.usefixtures("obdb_http")
+async def test_options_flow_can_go_back(
+    hass: HomeAssistant, config_entry: MockConfigEntry, fake_device: FakeDevice
+) -> None:
+    result = await init_options(hass, config_entry, fake_device)
+    flow_id = result["flow_id"]
+    options = hass.config_entries.options
+    result = await menu_options(hass, flow_id, "settings")
+    result = await options.async_configure(flow_id, BACK)
+    assert result["step_id"] == "init"
+    result = await menu_options(hass, flow_id, "firmware")
+    result = await options.async_configure(flow_id, BACK)
+    assert result["step_id"] == "init"
+    result = await menu_options(hass, flow_id, "signals_menu")
+    result = await menu_options(hass, flow_id, "signals_category")
+    result = await options.async_configure(flow_id, BACK)
+    assert result["step_id"] == "signals_menu"
+    result = await menu_options(hass, flow_id, "signals_back")
+    assert result["step_id"] == "init"

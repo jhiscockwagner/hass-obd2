@@ -14,7 +14,11 @@
         "title": "ESPHome device",
         "description": "The host and encryption key are copied from the ESPHome integration.",
         "data": {
-          "device": "Device"
+          "device": "Device",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "manual": {
@@ -24,7 +28,11 @@
           "host": "Host",
           "port": "Port",
           "device_name": "ESPHome node name",
-          "noise_psk": "API encryption key"
+          "noise_psk": "API encryption key",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "vin_method": {
@@ -33,22 +41,39 @@
         "menu_options": {
           "vin_hardware_intro": "Read the VIN from the vehicle (needs a one-time probe firmware)",
           "vin_manual": "Type the VIN",
-          "vehicle_manual": "No VIN: enter make, model and year"
+          "vehicle_manual": "No VIN: enter make, model and year",
+          "user": "Back"
         }
       },
       "vin_hardware_intro": {
         "title": "VIN probe firmware",
-        "description": "A stock device cannot read the VIN. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}` (only visible to Home Assistant; on Home Assistant OS use the links above). Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue. The firmware reads Mode 09 PID 02 once and this integration clears the one-shot flag afterwards."
+        "description": "A stock device cannot read the VIN. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}` (only visible to Home Assistant; on Home Assistant OS use the links above). Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue. The firmware reads Mode 09 PID 02 once and this integration clears the one-shot flag afterwards.",
+        "data": {
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
+        }
       },
       "vin_hardware_read": {
         "title": "Read the VIN",
-        "description": "Submit to connect to the device and wait for the VIN."
+        "description": "Submit to connect to the device and wait for the VIN.",
+        "data": {
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
+        }
       },
       "vin_manual": {
         "title": "VIN",
         "description": "Enter the 17 character VIN. It is sent to the NHTSA vPIC decoder once and cached.",
         "data": {
-          "vin": "VIN"
+          "vin": "VIN",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "vin_failed": {
@@ -56,7 +81,8 @@
         "description": "NHTSA result: **{reason}**. Retry the VIN or enter the vehicle yourself.",
         "menu_options": {
           "vin_manual": "Enter the VIN again",
-          "vehicle_manual": "Enter make, model and year"
+          "vehicle_manual": "Enter make, model and year",
+          "vin_method": "Back"
         }
       },
       "vehicle_manual": {
@@ -65,7 +91,11 @@
         "data": {
           "make": "Make",
           "model": "Model",
-          "year": "Model year"
+          "year": "Model year",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "vehicle_confirm": {
@@ -74,34 +104,54 @@
         "data": {
           "make": "Make",
           "model": "Model",
-          "year": "Model year"
+          "year": "Model year",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "repo": {
         "title": "OBDb repository",
         "description": "Vehicle: **{year} {make} {model}**. Proposed repository: **{proposal}** ({found} candidates). Check it before continuing; nothing is chosen silently.",
         "data": {
-          "repo": "Repository"
+          "repo": "Repository",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "repo_search": {
         "title": "Search OBDb",
         "description": "Search repository names, for example `civic` or `mach e`.",
         "data": {
-          "query": "Search"
+          "query": "Search",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "repo_search_pick": {
         "title": "Search results",
         "data": {
-          "repo": "Repository"
+          "repo": "Repository",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "firmware": {
         "title": "ESPHome firmware",
         "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`. That folder is only visible to Home Assistant; on Home Assistant OS the ESPHome add-on cannot read it, so use the downloads below or set an ESPHome export folder in the options.\n\n{export}- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
         "data": {
-          "yaml": "ESPHome YAML"
+          "yaml": "ESPHome YAML",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "reconfigure": {
@@ -116,7 +166,11 @@
         "data": {
           "host": "Host",
           "port": "Port",
-          "noise_psk": "API encryption key"
+          "noise_psk": "API encryption key",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "reconfigure_vehicle": {
@@ -125,7 +179,11 @@
         "data": {
           "make": "Make",
           "model": "Model",
-          "year": "Model year"
+          "year": "Model year",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_menu": {
@@ -138,7 +196,8 @@
           "signals_all": "Select all shown",
           "signals_clear": "Clear selection",
           "signals_advanced": "Advanced: show or hide hidden signals",
-          "signals_done": "Done"
+          "signals_done": "Done",
+          "signals_back": "Back"
         }
       },
       "signals_menu_empty": {
@@ -151,35 +210,52 @@
           "signals_all": "Select all shown",
           "signals_clear": "Clear selection",
           "signals_advanced": "Advanced: show or hide hidden signals",
-          "signals_done": "Done"
+          "signals_done": "Done",
+          "signals_back": "Back"
         }
       },
       "signals_category": {
         "title": "Category",
         "description": "Pick a category. The numbers show selected and available signals.",
         "data": {
-          "category": "Category"
+          "category": "Category",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_search": {
         "title": "Search signals",
         "description": "Search names, IDs, paths and descriptions. All words must match.",
         "data": {
-          "query": "Search"
+          "query": "Search",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_pick": {
         "title": "Signals: {title}",
         "description": "{count} signals. Each shows its unit, the ECU (or request header) it is read from and its suggested metric. Entries marked hidden are rarely useful.",
         "data": {
-          "signals": "Signals"
+          "signals": "Signals",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_advanced": {
         "title": "Advanced",
         "description": "OBDb marks some signals as hidden because they are debug or low-level values.",
         "data": {
-          "show_hidden": "Show hidden signals"
+          "show_hidden": "Show hidden signals",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       }
     },
@@ -194,7 +270,8 @@
       "no_results": "Nothing matched",
       "rate_limited": "GitHub rate limit reached. Try again later or add a GitHub token in the options",
       "github_unavailable": "OBDb could not be reached",
-      "no_signals": "That repository has no signal definitions for this model year"
+      "no_signals": "That repository has no signal definitions for this model year",
+      "field_required": "Fill in this field, or turn on Go back."
     },
     "abort": {
       "already_configured": "This device is already configured",
@@ -220,17 +297,23 @@
           "bit_rate": "CAN bit rate (bit/s)",
           "require_bus_activity": "Only poll while the bus is active",
           "firmware_dir": "ESPHome export folder (optional)",
-          "github_token": "GitHub token (optional, raises the API rate limit)"
+          "github_token": "GitHub token (optional, raises the API rate limit)",
+          "go_back": "Go back to the previous step"
         },
         "data_description": {
-          "firmware_dir": "Also copy the generated YAML and the obd2_components folder into this folder, e.g. a folder ESPHome can read. On Home Assistant OS ESPHome runs in its own add-on and cannot see the Home Assistant configuration folder. Leave empty to only use the downloads."
+          "firmware_dir": "Also copy the generated YAML and the obd2_components folder into this folder, e.g. a folder ESPHome can read. On Home Assistant OS ESPHome runs in its own add-on and cannot see the Home Assistant configuration folder. Leave empty to only use the downloads.",
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "firmware": {
         "title": "ESPHome firmware",
         "description": "The firmware configuration has been generated: **{commands}** requests, {skipped} OBDb commands skipped because they are not read-only or need other hardware.\n\nFiles are in `{directory}`. That folder is only visible to Home Assistant; on Home Assistant OS the ESPHome add-on cannot read it, so use the downloads below or set an ESPHome export folder in the options.\n\n{export}- [{yaml_name}]({yaml_url})\n- [Download everything as a zip]({bundle_url}) (the YAML and the `obd2_components` folder)\n\nCopy both into your ESPHome configuration folder, keep `secrets.yaml` with `wifi_ssid` and `wifi_password`, then **Install** from the ESPHome dashboard. This integration never compiles or flashes anything. The YAML is also below for copy and paste. Selecting **Submit** finishes setup; the vehicle entities become available once the new firmware is running.",
         "data": {
-          "yaml": "ESPHome YAML"
+          "yaml": "ESPHome YAML",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_menu": {
@@ -243,7 +326,8 @@
           "signals_all": "Select all shown",
           "signals_clear": "Clear selection",
           "signals_advanced": "Advanced: show or hide hidden signals",
-          "signals_done": "Done"
+          "signals_done": "Done",
+          "signals_back": "Back"
         }
       },
       "signals_menu_empty": {
@@ -256,35 +340,52 @@
           "signals_all": "Select all shown",
           "signals_clear": "Clear selection",
           "signals_advanced": "Advanced: show or hide hidden signals",
-          "signals_done": "Done"
+          "signals_done": "Done",
+          "signals_back": "Back"
         }
       },
       "signals_category": {
         "title": "Category",
         "description": "Pick a category. The numbers show selected and available signals.",
         "data": {
-          "category": "Category"
+          "category": "Category",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_search": {
         "title": "Search signals",
         "description": "Search names, IDs, paths and descriptions. All words must match.",
         "data": {
-          "query": "Search"
+          "query": "Search",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_pick": {
         "title": "Signals: {title}",
         "description": "{count} signals. Each shows its unit, the ECU (or request header) it is read from and its suggested metric. Entries marked hidden are rarely useful.",
         "data": {
-          "signals": "Signals"
+          "signals": "Signals",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       },
       "signals_advanced": {
         "title": "Advanced",
         "description": "OBDb marks some signals as hidden because they are debug or low-level values.",
         "data": {
-          "show_hidden": "Show hidden signals"
+          "show_hidden": "Show hidden signals",
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
         }
       }
     },
@@ -301,7 +402,8 @@
       "github_unavailable": "OBDb could not be reached",
       "no_signals": "That repository has no signal definitions for this model year",
       "firmware_dir_not_allowed": "That folder is not allowed. Add it to allowlist_external_dirs in configuration.yaml or use a folder inside the configuration directory",
-      "firmware_dir_not_writable": "Home Assistant cannot write to that folder"
+      "firmware_dir_not_writable": "Home Assistant cannot write to that folder",
+      "field_required": "Fill in this field, or turn on Go back."
     },
     "abort": {
       "rate_limited": "GitHub rate limit reached. Try again later",

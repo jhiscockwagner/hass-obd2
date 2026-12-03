@@ -89,7 +89,7 @@ from .firmware.service import FirmwareResult, async_generate_firmware
 from .obdb.catalog import VehicleCatalog
 from .obdb.matcher import match_repos, search_repos
 from .obdb.selection import build_items, suggested_ids
-from .signal_flow import SignalSelectionMixin
+from .signal_flow import SignalSelectionMixin, back_field, wants_back
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -160,10 +160,16 @@ class Obd2FlowBase(SignalSelectionMixin):
             return None, "github_unavailable"
         return catalog, None
 
+    async def _async_back_to_vehicle(self) -> ConfigFlowResult:
+        """Return to the vehicle step that precedes the repository."""
+        raise NotImplementedError
+
     async def async_step_repo(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Show the proposed OBDb repository and let the user override it."""
+        if wants_back(user_input):
+            return await self._async_back_to_vehicle()
         errors: dict[str, str] = {}
         try:
             index = await self._async_repo_index()
@@ -221,7 +227,8 @@ class Obd2FlowBase(SignalSelectionMixin):
                         SelectSelectorConfig(
                             options=options, mode=SelectSelectorMode.LIST
                         )
-                    )
+                    ),
+                    **back_field(),
                 }
             ),
             description_placeholders=placeholders,
@@ -232,9 +239,13 @@ class Obd2FlowBase(SignalSelectionMixin):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Search every OBDb repository by name."""
+        if wants_back(user_input):
+            return await self.async_step_repo()
         errors: dict[str, str] = {}
         index = await self._async_repo_index()
-        if user_input is not None:
+        if user_input is not None and not (user_input.get("query") or "").strip():
+            errors["base"] = "field_required"
+        elif user_input is not None:
             hits = search_repos([r.name for r in index], user_input["query"])
             if hits:
                 self._search_hits = hits
@@ -242,7 +253,7 @@ class Obd2FlowBase(SignalSelectionMixin):
             errors["base"] = "no_results"
         return self.async_show_form(  # type: ignore[attr-defined,no-any-return]
             step_id="repo_search",
-            data_schema=vol.Schema({vol.Required("query"): _text()}),
+            data_schema=vol.Schema({vol.Optional("query"): _text(), **back_field()}),
             errors=errors,
         )
 
@@ -250,6 +261,8 @@ class Obd2FlowBase(SignalSelectionMixin):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose one of the search results."""
+        if wants_back(user_input):
+            return await self.async_step_repo_search()
         errors: dict[str, str] = {}
         if user_input is not None:
             names = {r.name: r for r in await self._async_repo_index()}
@@ -270,7 +283,8 @@ class Obd2FlowBase(SignalSelectionMixin):
                         SelectSelectorConfig(
                             options=options, mode=SelectSelectorMode.LIST
                         )
-                    )
+                    ),
+                    **back_field(),
                 }
             ),
             errors=errors,
@@ -308,6 +322,8 @@ class Obd2FlowBase(SignalSelectionMixin):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Generate the ESPHome configuration and show how to install it."""
+        if wants_back(user_input):
+            return await self.async_step_signals_menu()
         if user_input is not None:
             return await self._async_finish()
         data = self._entry_data()
@@ -322,7 +338,10 @@ class Obd2FlowBase(SignalSelectionMixin):
         return self.async_show_form(  # type: ignore[attr-defined,no-any-return]
             step_id="firmware",
             data_schema=vol.Schema(
-                {vol.Optional("yaml", default=self._firmware.yaml_text): _text(True)}
+                {
+                    vol.Optional("yaml", default=self._firmware.yaml_text): _text(True),
+                    **back_field(),
+                }
             ),
             description_placeholders=self._firmware_placeholders(self._firmware),
         )
@@ -342,6 +361,10 @@ class Obd2FlowBase(SignalSelectionMixin):
     async def async_step_signals_finish(self) -> ConfigFlowResult:
         """Continue after the selection is complete."""
         return await self.async_step_firmware()
+
+    async def _async_signals_back(self) -> ConfigFlowResult:
+        """Leave the selection menu for the repository choice."""
+        return await self.async_step_repo()
 
     async def _async_finish(self) -> ConfigFlowResult:
         raise NotImplementedError
@@ -387,7 +410,13 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             for e in self.hass.config_entries.async_entries(ESPHOME_DOMAIN)
         }
         errors: dict[str, str] = {}
-        if user_input is not None:
+        if wants_back(user_input):
+            return await self.async_step_user()
+        if user_input is not None and user_input.get("device") not in (
+            self._esphome_entries
+        ):
+            errors["base"] = "field_required"
+        elif user_input is not None:
             source = self._esphome_entries[user_input["device"]]
             candidate = {
                 CONF_HOST: source.data[CONF_HOST],
@@ -409,11 +438,12 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             step_id="esphome_entry",
             data_schema=vol.Schema(
                 {
-                    vol.Required("device"): SelectSelector(
+                    vol.Optional("device"): SelectSelector(
                         SelectSelectorConfig(
                             options=options, mode=SelectSelectorMode.DROPDOWN
                         )
-                    )
+                    ),
+                    **back_field(),
                 }
             ),
             errors=errors,
@@ -424,7 +454,11 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Enter the connection details of the ESPHome device by hand."""
         errors: dict[str, str] = {}
-        if user_input is not None:
+        if wants_back(user_input) and self._esphome_entries:
+            return await self.async_step_user()
+        if user_input is not None and not (user_input.get(CONF_HOST) or "").strip():
+            errors["base"] = "field_required"
+        elif user_input is not None:
             candidate = {
                 CONF_HOST: user_input[CONF_HOST].strip(),
                 CONF_PORT: int(user_input.get(CONF_PORT, DEFAULT_PORT)),
@@ -438,7 +472,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             step_id="manual",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_HOST): _text(),
+                    vol.Optional(CONF_HOST): _text(),
                     vol.Required(CONF_PORT, default=DEFAULT_PORT): NumberSelector(
                         NumberSelectorConfig(
                             min=1, max=65535, mode=NumberSelectorMode.BOX
@@ -446,6 +480,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
                     ),
                     vol.Required(CONF_DEVICE_NAME, default="obd2-board"): _text(),
                     vol.Optional(CONF_NOISE_PSK): _text(),
+                    **(back_field() if self._esphome_entries else {}),
                 }
             ),
             errors=errors,
@@ -486,13 +521,20 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         """Choose how to identify the vehicle."""
         return self.async_show_menu(
             step_id="vin_method",
-            menu_options=["vin_hardware_intro", "vin_manual", "vehicle_manual"],
+            menu_options=[
+                "vin_hardware_intro",
+                "vin_manual",
+                "vehicle_manual",
+                "user",
+            ],
         )
 
     async def async_step_vin_hardware_intro(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Generate the VIN probe firmware and explain how to flash it."""
+        if wants_back(user_input):
+            return await self.async_step_vin_method()
         if user_input is not None:
             return await self.async_step_vin_hardware_read()
         firmware = await async_generate_firmware(
@@ -506,7 +548,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         )
         return self.async_show_form(
             step_id="vin_hardware_intro",
-            data_schema=vol.Schema({}),
+            data_schema=vol.Schema(back_field()),
             description_placeholders=self._firmware_placeholders(firmware),
         )
 
@@ -515,6 +557,8 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Read the VIN from the vehicle through the probe firmware."""
         errors: dict[str, str] = {}
+        if wants_back(user_input):
+            return await self.async_step_vin_hardware_intro()
         if user_input is not None:
             vin = await self._async_read_vin_from_device()
             if vin:
@@ -522,7 +566,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             errors["base"] = "vin_not_available"
         return self.async_show_form(
             step_id="vin_hardware_read",
-            data_schema=vol.Schema({}),
+            data_schema=vol.Schema(back_field()),
             errors=errors,
         )
 
@@ -559,15 +603,17 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Type the VIN."""
         errors: dict[str, str] = {}
+        if wants_back(user_input):
+            return await self.async_step_vin_method()
         if user_input is not None:
-            vin = normalize_vin(user_input[CONF_VIN])
+            vin = normalize_vin(user_input.get(CONF_VIN) or "")
             if not check_vin(vin).format_ok:
                 errors["base"] = "invalid_vin"
             else:
                 return await self._async_decode_vin(vin)
         return self.async_show_form(
             step_id="vin_manual",
-            data_schema=vol.Schema({vol.Required(CONF_VIN): _text()}),
+            data_schema=vol.Schema({vol.Optional(CONF_VIN): _text(), **back_field()}),
             errors=errors,
         )
 
@@ -602,7 +648,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         """The VIN could not be decoded: retry or enter the vehicle by hand."""
         return self.async_show_menu(
             step_id="vin_failed",
-            menu_options=["vin_manual", "vehicle_manual"],
+            menu_options=["vin_manual", "vehicle_manual", "vin_method"],
             description_placeholders={"reason": self._vin_message},
         )
 
@@ -643,9 +689,13 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         placeholders: dict[str, str],
     ) -> ConfigFlowResult:
         errors: dict[str, str] = {}
+        if wants_back(user_input):
+            if step_id == "reconfigure_vehicle":
+                return await self.async_step_reconfigure()
+            return await self.async_step_vin_method()
         if user_input is not None:
-            make = user_input[CONF_MAKE].strip()
-            model = user_input[CONF_MODEL].strip()
+            make = (user_input.get(CONF_MAKE) or "").strip()
+            model = (user_input.get(CONF_MODEL) or "").strip()
             year = int(user_input[CONF_YEAR])
             if not make or not model:
                 errors["base"] = "vehicle_incomplete"
@@ -657,10 +707,10 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             step_id=step_id,
             data_schema=vol.Schema(
                 {
-                    vol.Required(
+                    vol.Optional(
                         CONF_MAKE, default=defaults.get(CONF_MAKE) or ""
                     ): _text(),
-                    vol.Required(
+                    vol.Optional(
                         CONF_MODEL, default=defaults.get(CONF_MODEL) or ""
                     ): _text(),
                     vol.Required(
@@ -670,6 +720,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
                             min=1980, max=2035, mode=NumberSelectorMode.BOX
                         )
                     ),
+                    **back_field(),
                 }
             ),
             description_placeholders=placeholders,
@@ -698,7 +749,11 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         """Change the host, port and encryption key."""
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
-        if user_input is not None:
+        if wants_back(user_input):
+            return await self.async_step_reconfigure()
+        if user_input is not None and not (user_input.get(CONF_HOST) or "").strip():
+            errors["base"] = "field_required"
+        elif user_input is not None:
             candidate = {
                 CONF_HOST: user_input[CONF_HOST].strip(),
                 CONF_PORT: int(user_input[CONF_PORT]),
@@ -728,7 +783,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             step_id="reconfigure_device",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_HOST, default=entry.data[CONF_HOST]): _text(),
+                    vol.Optional(CONF_HOST, default=entry.data[CONF_HOST]): _text(),
                     vol.Required(
                         CONF_PORT, default=entry.data.get(CONF_PORT, DEFAULT_PORT)
                     ): NumberSelector(
@@ -739,6 +794,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
                     vol.Optional(
                         CONF_NOISE_PSK, default=entry.data.get(CONF_NOISE_PSK, "")
                     ): _text(),
+                    **back_field(),
                 }
             ),
             errors=errors,
@@ -749,16 +805,25 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Change make, model, year and repository, keeping the stored VIN."""
         entry = self._get_reconfigure_entry()
-        self._vehicle = {
-            k: entry.data[k]
-            for k in (CONF_MAKE, CONF_MODEL, CONF_YEAR)
-            if k in entry.data
-        }
+        if user_input is None or not self._vehicle:
+            self._vehicle = {
+                k: entry.data[k]
+                for k in (CONF_MAKE, CONF_MODEL, CONF_YEAR)
+                if k in entry.data
+            }
         if entry.data.get(CONF_VEHICLE):
             self._vehicle_info = VehicleInfo.from_dict(entry.data[CONF_VEHICLE])
         if user_input is not None:
             return await self._async_vehicle_form("reconfigure_vehicle", user_input, {})
         return await self._async_vehicle_form("reconfigure_vehicle", None, {})
+
+    async def _async_back_to_vehicle(self) -> ConfigFlowResult:
+        """Return to the vehicle form the repository step followed."""
+        if self.source == "reconfigure":
+            return await self.async_step_reconfigure_vehicle()
+        if self._vehicle_info is not None:
+            return await self.async_step_vehicle_confirm()
+        return await self.async_step_vehicle_manual()
 
     async def _async_finish(self) -> ConfigFlowResult:
         """Create the entry, or update it when reconfiguring."""
@@ -850,12 +915,18 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
         self._options = self._entry_options()
         return self.async_create_entry(data=self._options)
 
+    async def _async_signals_back(self) -> Any:
+        """Leave the selection menu for the options menu."""
+        return await self.async_step_init()
+
     async def async_step_settings(
         self, user_input: dict[str, Any] | None = None
     ) -> Any:
         """Edit the bus settings and the optional GitHub token."""
         errors: dict[str, str] = {}
         export_dir = ""
+        if wants_back(user_input):
+            return await self.async_step_init()
         if user_input is not None:
             export_dir = (user_input.get(CONF_FIRMWARE_DIR) or "").strip()
             if export_dir:
@@ -907,6 +978,7 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
                     vol.Optional(
                         CONF_GITHUB_TOKEN, default=current.get(CONF_GITHUB_TOKEN, "")
                     ): _text(),
+                    **back_field(),
                 }
             ),
         )
@@ -915,6 +987,8 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> Any:
         """Regenerate the firmware for the current selection."""
+        if wants_back(user_input):
+            return await self.async_step_init()
         if user_input is not None:
             return self.async_abort(reason="firmware_regenerated")
         entry = self.config_entry
@@ -928,7 +1002,10 @@ class Obd2OptionsFlow(SignalSelectionMixin, OptionsFlowWithReload):
         return self.async_show_form(
             step_id="firmware",
             data_schema=vol.Schema(
-                {vol.Optional("yaml", default=self._firmware.yaml_text): _text(True)}
+                {
+                    vol.Optional("yaml", default=self._firmware.yaml_text): _text(True),
+                    **back_field(),
+                }
             ),
             description_placeholders=Obd2FlowBase._firmware_placeholders(
                 self._firmware
