@@ -109,6 +109,7 @@ class VehicleInfo:
     trim: str | None = None
     body_class: str | None = None
     fuel_type: str | None = None
+    fuel_type_secondary: str | None = None
     engine: str | None = None
     drive_type: str | None = None
     manufacturer: str | None = None
@@ -178,6 +179,7 @@ def parse_decode(payload: Any) -> VehicleInfo:
         trim=_text(row.get("Trim")),
         body_class=_text(row.get("BodyClass")),
         fuel_type=_text(row.get("FuelTypePrimary")),
+        fuel_type_secondary=_text(row.get("FuelTypeSecondary")),
         engine=" ".join(b for b in engine_bits if b) or None,
         drive_type=_text(row.get("DriveType")),
         manufacturer=_text(row.get("Manufacturer")),

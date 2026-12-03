@@ -87,7 +87,7 @@ from .firmware.delivery import export_path_error
 from .firmware.generator import slugify
 from .firmware.service import FirmwareResult, async_generate_firmware
 from .obdb.catalog import VehicleCatalog
-from .obdb.matcher import match_repos, search_repos
+from .obdb.matcher import detect_variants, match_repos, search_repos
 from .obdb.selection import build_items, suggested_ids
 from .signal_flow import SignalSelectionMixin, back_field, wants_back
 
@@ -164,6 +164,24 @@ class Obd2FlowBase(SignalSelectionMixin):
         """Return to the vehicle step that precedes the repository."""
         raise NotImplementedError
 
+    def _variants(self) -> tuple[str, ...]:
+        """Return the powertrain variants (hybrid, EV, ...) of the vehicle."""
+        info = self._vehicle_info
+        if info is None:
+            return detect_variants(
+                descriptors=[str(self._vehicle.get(CONF_MODEL) or "")]
+            )
+        return detect_variants(
+            electrification=info.electrification,
+            fuel_primary=info.fuel_type,
+            fuel_secondary=info.fuel_type_secondary,
+            descriptors=[
+                str(self._vehicle.get(CONF_MODEL) or ""),
+                info.series,
+                info.trim,
+            ],
+        )
+
     async def async_step_repo(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -183,6 +201,7 @@ class Obd2FlowBase(SignalSelectionMixin):
             str(self._vehicle.get(CONF_MAKE) or ""),
             str(self._vehicle.get(CONF_MODEL) or ""),
             self._vehicle_info.series if self._vehicle_info else None,
+            self._variants(),
         )
         if user_input is not None:
             choice = user_input[CONF_REPO]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -28,7 +29,11 @@ from custom_components.hass_obd2.api.nhtsa import (
     mask_vin,
     parse_decode,
 )
-from custom_components.hass_obd2.obdb.matcher import match_repos, search_repos
+from custom_components.hass_obd2.obdb.matcher import (
+    detect_variants,
+    match_repos,
+    search_repos,
+)
 
 VIN = "5YJ3E1EA7KF317000"
 NHTSA_URL = (
@@ -378,3 +383,70 @@ def test_search_repos() -> None:
     assert search_repos(REPOS, "mach e") == ["Ford-Mustang-Mach-E"]
     assert search_repos(REPOS, "civic")[:1] == ["Honda-Civic"]
     assert search_repos(REPOS, "   ") == []
+
+
+VARIANT_REPOS = [
+    "Toyota-RAV4",
+    "Toyota-RAV4-Hybrid",
+    "Toyota-RAV4-Prime",
+    "Toyota-Camry",
+    "Ford-Escape",
+    "Ford-Escape-PHEV",
+]
+
+
+@pytest.mark.parametrize(
+    ("make", "model", "kwargs", "proposal"),
+    [
+        ("TOYOTA", "RAV4", {}, "Toyota-RAV4"),
+        (
+            "TOYOTA",
+            "RAV4",
+            {"electrification": "HEV (Hybrid Electric Vehicle)"},
+            "Toyota-RAV4-Hybrid",
+        ),
+        (
+            "TOYOTA",
+            "RAV4",
+            {"fuel_primary": "Gasoline", "fuel_secondary": "Electric"},
+            "Toyota-RAV4-Hybrid",
+        ),
+        ("TOYOTA", "RAV4", {"descriptors": ["Hybrid XLE"]}, "Toyota-RAV4-Hybrid"),
+        (
+            "TOYOTA",
+            "RAV4",
+            {"electrification": "PHEV (Plug-in Hybrid Electric Vehicle)"},
+            "Toyota-RAV4-Prime",
+        ),
+        ("TOYOTA", "RAV4", {"descriptors": ["Prime"]}, "Toyota-RAV4-Prime"),
+        (
+            "TOYOTA",
+            "RAV4",
+            {"electrification": "Mild Hybrid (MHEV)"},
+            "Toyota-RAV4",
+        ),
+        (
+            "FORD",
+            "Escape",
+            {"electrification": "PHEV (Plug-in Hybrid Electric Vehicle)"},
+            "Ford-Escape-PHEV",
+        ),
+        ("TOYOTA", "Camry", {"electrification": "HEV"}, "Toyota-Camry"),
+    ],
+)
+def test_powertrain_variant_matching(
+    make: str, model: str, kwargs: dict[str, Any], proposal: str
+) -> None:
+    variants = detect_variants(**kwargs)
+    result = match_repos(VARIANT_REPOS, make, model, None, variants)
+    assert result.proposal is not None
+    assert result.proposal.name == proposal
+
+
+def test_plug_in_hybrid_falls_back_to_hybrid_repository() -> None:
+    variants = detect_variants(electrification="PHEV (Plug-in Hybrid Electric Vehicle)")
+    result = match_repos(
+        ["Toyota-RAV4", "Toyota-RAV4-Hybrid"], "TOYOTA", "RAV4", None, variants
+    )
+    assert result.proposal is not None
+    assert result.proposal.name == "Toyota-RAV4-Hybrid"
