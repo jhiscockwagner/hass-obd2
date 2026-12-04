@@ -188,6 +188,8 @@ CONFIG_STEPS = {
     "vin_method",
     "vin_hardware_intro",
     "vin_hardware_read",
+    "tunnel_test_intro",
+    "tunnel_test_run",
     "vin_manual",
     "vin_failed",
     "vehicle_manual",

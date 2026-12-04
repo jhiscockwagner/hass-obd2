@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import asyncio
 import base64
+from dataclasses import dataclass
 import logging
 import secrets
 from typing import Any
 
 from aioesphomeapi import (
     APIConnectionError,
+    DeviceInfo,
     InvalidAuthAPIError,
     InvalidEncryptionKeyAPIError,
     RequiresEncryptionAPIError,
@@ -37,7 +39,12 @@ from homeassistant.helpers.selector import (
 import voluptuous as vol
 
 from . import async_get_domain_data
-from .api.esphome_link import LinkCallbacks, Obd2Link, async_test_connection
+from .api.esphome_link import (
+    DeviceStatus,
+    LinkCallbacks,
+    Obd2Link,
+    async_test_connection,
+)
 from .api.github import (
     STANDARD_REPO,
     GitHubError,
@@ -53,6 +60,7 @@ from .api.nhtsa import (
     NhtsaRateLimited,
     VehicleInfo,
     check_vin,
+    mask_vin,
     normalize_vin,
 )
 from .const import (
@@ -95,6 +103,18 @@ _LOGGER = logging.getLogger(__name__)
 
 ESPHOME_DOMAIN = "esphome"
 SEARCH_OPTION = "__search__"
+
+
+@dataclass(slots=True)
+class ProbeResult:
+    """What a one-shot VIN probe learned about the device and the vehicle."""
+
+    vin: str | None = None
+    connected: bool = False
+    probe_firmware: bool = False
+    info: DeviceInfo | None = None
+    bus: str | None = None
+    supply_voltage: float | None = None
 
 
 def _generate_key() -> str:
@@ -542,6 +562,7 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             step_id="vin_method",
             menu_options=[
                 "vin_hardware_intro",
+                "tunnel_test_intro",
                 "vin_manual",
                 "vehicle_manual",
                 "user",
@@ -589,12 +610,85 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
+    async def async_step_tunnel_test_intro(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Connection test: explain it and offer the one-shot probe firmware."""
+        if wants_back(user_input):
+            return await self.async_step_vin_method()
+        if user_input is not None:
+            return await self.async_step_tunnel_test_run()
+        firmware = await async_generate_firmware(
+            self.hass,
+            data=self._device,
+            options=self._options,
+            catalog=None,
+            selected=set(),
+            vin_token=self._probe_token,
+            probe=True,
+        )
+        return self.async_show_form(
+            step_id="tunnel_test_intro",
+            data_schema=vol.Schema(back_field()),
+            description_placeholders=self._firmware_placeholders(firmware),
+        )
+
+    async def async_step_tunnel_test_run(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Check the car, board and Home Assistant talk: one VIN request, no more.
+
+        Nothing is stored and the VIN is not decoded or sent anywhere. On success
+        the flow ends with a report; the setup can then be started again.
+        """
+        errors: dict[str, str] = {}
+        if wants_back(user_input):
+            return await self.async_step_tunnel_test_intro()
+        if user_input is not None:
+            probe = await self._async_probe_vehicle()
+            if probe.vin:
+                return self.async_abort(
+                    reason="tunnel_test_passed",
+                    description_placeholders=_tunnel_report(probe),
+                )
+            if not probe.connected:
+                errors["base"] = "cannot_connect"
+            elif not probe.probe_firmware:
+                errors["base"] = "not_probe_firmware"
+            elif probe.bus == "active":
+                errors["base"] = "vehicle_no_answer"
+            else:
+                errors["base"] = "bus_inactive"
+        return self.async_show_form(
+            step_id="tunnel_test_run",
+            data_schema=vol.Schema(back_field()),
+            errors=errors,
+        )
+
     async def _async_read_vin_from_device(self) -> str | None:
+        return (await self._async_probe_vehicle()).vin
+
+    async def _async_probe_vehicle(self) -> ProbeResult:
+        """Connect to the probe firmware and wait for the one-shot VIN read.
+
+        Nothing but the VIN request is ever made: the result only says what the
+        device reported (its info, the bus state, the supply voltage) and the VIN.
+        """
         found: asyncio.Future[str] = self.hass.loop.create_future()
+        result = ProbeResult()
 
         def on_vin(vin: str) -> None:
             if not found.done():
                 found.set_result(vin)
+
+        def on_connected(info: DeviceInfo) -> None:
+            result.info = info
+
+        def on_status(status: DeviceStatus) -> None:
+            result.bus = status.bus
+
+        def on_supply(volts: float) -> None:
+            result.supply_voltage = volts
 
         link = Obd2Link(
             self.hass,
@@ -603,19 +697,27 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
             noise_psk=self._device[CONF_NOISE_PSK],
             device_name=self._device[CONF_DEVICE_NAME],
             expected_mac=None,
-            callbacks=LinkCallbacks(vin=on_vin),
+            callbacks=LinkCallbacks(
+                connected=on_connected,
+                status=on_status,
+                vin=on_vin,
+                supply_voltage=on_supply,
+            ),
         )
         await link.async_start()
         try:
             async with asyncio.timeout(VIN_READ_TIMEOUT):
-                vin = await found
+                result.vin = await found
         except TimeoutError:
-            return None
+            result.connected = link.connected
+            result.probe_firmware = link.has_vin_sensor
         else:
+            result.connected = True
+            result.probe_firmware = True
             await link.async_clear_vin()
-            return vin
         finally:
             await link.async_stop()
+        return result
 
     async def async_step_vin_manual(
         self, user_input: dict[str, Any] | None = None
@@ -864,6 +966,21 @@ class Obd2ConfigFlow(Obd2FlowBase, ConfigFlow, domain=DOMAIN):
         return self.async_create_entry(
             title=title, data=data, options=self._entry_options()
         )
+
+
+def _tunnel_report(probe: ProbeResult) -> dict[str, str]:
+    """Describe a passed connection test (the VIN is shown masked)."""
+    info = probe.info
+    return {
+        "device": (info.name if info else "") or "?",
+        "model": (info.model if info else "") or "?",
+        "esphome_version": (info.esphome_version if info else "") or "?",
+        "bus": probe.bus or "?",
+        "supply": (
+            f"{probe.supply_voltage:.1f} V" if probe.supply_voltage is not None else "?"
+        ),
+        "vin": mask_vin(probe.vin) if probe.vin else "?",
+    }
 
 
 def _export_note(firmware: FirmwareResult) -> str:

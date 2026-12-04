@@ -139,6 +139,11 @@ class Obd2Link:
         """Return True if the device exposes the clear-VIN action."""
         return self._entities.clear_vin is not None
 
+    @property
+    def has_vin_sensor(self) -> bool:
+        """Return True if the device runs the VIN probe firmware."""
+        return self._entities.vin is not None
+
     async def async_start(self) -> None:
         """Create the client and start (re)connecting in the background."""
         zc = await zeroconf.async_get_async_instance(self._hass)

@@ -15,6 +15,7 @@ The integration needs Home Assistant 2026.12 or newer. It depends on `aioesphome
 1. **Device.** Choose an ESPHome device Home Assistant already knows (the host, port and API key are copied from it), or enter host, port, the node name and the API encryption key. Leave the key empty to generate one. The integration connects once to confirm the device and learns its MAC address, which becomes the stable identity of the entry.
 2. **Vehicle.** Choose how to identify the car:
    * *Read the VIN from the vehicle*: needs the one-time probe firmware, see [vin.md](vin.md).
+   * *Test the connection only*: the same one-time probe firmware, but the flow stops after one VIN request. It checks the board, the vehicle and Home Assistant talk to each other, reports the device, CAN bus state and supply voltage and the masked VIN, and saves nothing (no NHTSA or OBDb lookup). If it fails it says whether the board is unreachable, is not running the probe firmware, sees no CAN traffic, or sees traffic but gets no VIN answer.
    * *Type the VIN*.
    * *No VIN*: type make, model and model year. Nothing is verified.
 3. **Confirm.** For a VIN you see the NHTSA decoding (make, model, year, type, body, trim, engine, fuel) and any NHTSA warnings, including a bad check digit. You can correct make, model and year before continuing.

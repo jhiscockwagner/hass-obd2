@@ -848,3 +848,77 @@ async def test_options_flow_can_go_back(
     assert result["step_id"] == "signals_menu"
     result = await menu_options(hass, flow_id, "signals_back")
     assert result["step_id"] == "init"
+
+
+@pytest.mark.usefixtures("connect", "obdb_http")
+async def test_tunnel_test_reads_the_vin_and_stops(
+    hass: HomeAssistant, fake_device: FakeDevice, tmp_path: Path
+) -> None:
+    """The connection test reads the VIN once; no NHTSA, OBDb or entry follows."""
+    flow_id = await start_manual(hass)
+    result = await menu(hass, flow_id, "tunnel_test_intro")
+    assert result["step_id"] == "tunnel_test_intro"
+    probe = tmp_path / "hass_obd2" / "obd2-board" / "obd2-board-vin-probe.yaml"
+    assert "commands: []" in probe.read_text()
+    fake_device.expose_vin()
+    fake_device.push_status(1000, bus="active")
+    fake_device.push_text("OBD2 VIN", VIN)
+    result = await hass.config_entries.flow.async_configure(flow_id, {})
+    assert result["step_id"] == "tunnel_test_run"
+    result = await hass.config_entries.flow.async_configure(flow_id, {})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "tunnel_test_passed"
+    placeholders = result["description_placeholders"]
+    assert placeholders["device"] == "obd2-board"
+    assert placeholders["bus"] == "active"
+    assert placeholders["vin"] == f"{VIN[:3]}{'*' * 14}"
+    assert VIN not in str(placeholders)
+    assert fake_device.service_calls == ["obd2_clear_vin"]
+    assert fake_device.stopped
+    assert hass.config_entries.async_entries(DOMAIN) == []
+
+
+@pytest.mark.usefixtures("connect", "obdb_http")
+@pytest.mark.parametrize(
+    ("probe_firmware", "bus", "error"),
+    [
+        (False, "active", "not_probe_firmware"),
+        (True, "active", "vehicle_no_answer"),
+        (True, "idle", "bus_inactive"),
+    ],
+)
+async def test_tunnel_test_reports_why_it_failed(
+    hass: HomeAssistant,
+    fake_device: FakeDevice,
+    probe_firmware: bool,
+    bus: str,
+    error: str,
+) -> None:
+    flow_id = await start_manual(hass)
+    await menu(hass, flow_id, "tunnel_test_intro")
+    await hass.config_entries.flow.async_configure(flow_id, {})
+    if probe_firmware:
+        fake_device.expose_vin()
+    fake_device.push_status(1000, bus=bus)
+    with patch("custom_components.hass_obd2.config_flow.VIN_READ_TIMEOUT", 0.05):
+        result = await hass.config_entries.flow.async_configure(flow_id, {})
+    assert result["step_id"] == "tunnel_test_run"
+    assert result["errors"] == {"base": error}
+    assert fake_device.service_calls == []
+    result = await hass.config_entries.flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "tunnel_test_intro"
+    result = await hass.config_entries.flow.async_configure(flow_id, BACK)
+    assert result["step_id"] == "vin_method"
+
+
+@pytest.mark.usefixtures("connect", "obdb_http")
+async def test_tunnel_test_device_offline(
+    hass: HomeAssistant, fake_device: FakeDevice
+) -> None:
+    flow_id = await start_manual(hass)
+    await menu(hass, flow_id, "tunnel_test_intro")
+    await hass.config_entries.flow.async_configure(flow_id, {})
+    fake_device.online = False
+    with patch("custom_components.hass_obd2.config_flow.VIN_READ_TIMEOUT", 0.05):
+        result = await hass.config_entries.flow.async_configure(flow_id, {})
+    assert result["errors"] == {"base": "cannot_connect"}

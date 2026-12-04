@@ -40,6 +40,7 @@
         "description": "How should the vehicle be identified? The VIN is stored only in this config entry.",
         "menu_options": {
           "vin_hardware_intro": "Read the VIN from the vehicle (needs a one-time probe firmware)",
+          "tunnel_test_intro": "Test the connection only (board, vehicle and Home Assistant; reads the VIN once and stops)",
           "vin_manual": "Type the VIN",
           "vehicle_manual": "No VIN: enter make, model and year",
           "user": "Back"
@@ -58,6 +59,26 @@
       "vin_hardware_read": {
         "title": "Read the VIN",
         "description": "Submit to connect to the device and wait for the VIN.",
+        "data": {
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
+        }
+      },
+      "tunnel_test_intro": {
+        "title": "Connection test",
+        "description": "This checks that the board can talk to the vehicle and to Home Assistant. It reads the VIN once and then stops: nothing is decoded, looked up, stored or set up. Install the probe firmware once:\n\n- [{yaml_name}]({yaml_url}) or [zip with components]({bundle_url})\n\nFiles are in `{directory}` (only visible to Home Assistant; on Home Assistant OS use the links above). Install it from the ESPHome dashboard, plug the board into the vehicle with the ignition on, then continue.",
+        "data": {
+          "go_back": "Go back to the previous step"
+        },
+        "data_description": {
+          "go_back": "Turn on and submit to return to the previous step without saving this one."
+        }
+      },
+      "tunnel_test_run": {
+        "title": "Run the connection test",
+        "description": "Submit to connect to the device and wait up to 45 seconds for the VIN. The test is read-only.",
         "data": {
           "go_back": "Go back to the previous step"
         },
@@ -271,13 +292,17 @@
       "rate_limited": "GitHub rate limit reached. Try again later or add a GitHub token in the options",
       "github_unavailable": "OBDb could not be reached",
       "no_signals": "That repository has no signal definitions for this model year",
-      "field_required": "Fill in this field, or turn on Go back."
+      "field_required": "Fill in this field, or turn on Go back.",
+      "not_probe_firmware": "Home Assistant reached the board, but it is not running the probe firmware. Install the probe firmware and try again",
+      "vehicle_no_answer": "The board sees CAN traffic but the vehicle did not answer the VIN request. Check the ignition is on and the bit rate",
+      "bus_inactive": "The board sees no CAN traffic. Check the OBD2 connector, the ignition and the bit rate"
     },
     "abort": {
       "already_configured": "This device is already configured",
       "reconfigure_successful": "Reconfiguration complete",
       "rate_limited": "GitHub rate limit reached. Try again later",
-      "github_unavailable": "OBDb could not be reached"
+      "github_unavailable": "OBDb could not be reached",
+      "tunnel_test_passed": "Connection test passed. The vehicle answered the VIN request ({vin}) through {device} ({model}, ESPHome {esphome_version}), the CAN bus is {bus} and the supply is {supply}. Nothing was saved. Start the setup again to add the vehicle."
     }
   },
   "options": {
